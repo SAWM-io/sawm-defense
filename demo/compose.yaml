@@ -1,0 +1,49 @@
+name: basira-defense-demo
+
+x-restricted: &restricted
+  image: hajjar/basira-defense-agent@sha256:20560775a6b913d02c07831ac91a7d6c6dcc2e44fd232e8cf002df93552fdaa9
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 48
+  mem_limit: 160m
+  cpus: 0.75
+  init: true
+  stop_grace_period: 3s
+
+services:
+  guard:
+    <<: *restricted
+    command: ["python", "-Bu", "guard.py"]
+    network_mode: none
+    volumes:
+      - channel:/run/lab
+    healthcheck:
+      test: ["CMD", "python", "-B", "wire.py"]
+      interval: 10s
+      start_interval: 1s
+      start_period: 10s
+      timeout: 3s
+      retries: 3
+  console:
+    <<: *restricted
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - channel:/run/lab:ro
+    depends_on:
+      guard:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import http.client as h; c=h.HTTPConnection('127.0.0.1',8788,timeout=2); c.request('GET','/health'); assert c.getresponse().status==200"]
+      interval: 15s
+      start_interval: 1s
+      start_period: 8s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  channel:
