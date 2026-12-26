@@ -2,13 +2,33 @@
 
 [![Tests et paquets](https://github.com/SAWM-io/sawm-defense/actions/workflows/build.yml/badge.svg)](https://github.com/SAWM-io/sawm-defense/actions/workflows/build.yml)
 
-[Télécharger la version pilote](https://github.com/SAWM-io/sawm-defense/releases) · [Guide pas à pas](docs/INTERFACE.md) · [Serveurs / CLI](docs/CLI.md)
+[Télécharger la version pilote](https://github.com/SAWM-io/sawm-defense/releases) · [Guide pas à pas](docs/INTERFACE.md) · [Serveurs / CLI](docs/CLI.md) · [Démo Docker Linux](#démo-docker-linux)
 
 **Votre agent surveille, signale et intervient dans les limites que vous lui confiez.**
 
 Une application de défense pour **macOS, Linux et Windows**, le même service en **CLI pour les serveurs**. SAWM Defense relie les observations du poste à **SAWM Cloud**, à la mémoire **Basira**, au rappel **TSST** et au classement **ODVL**. Configurez votre espace et vos autorisations : la veille fonctionne ensuite sans attendre une question dans le chat.
 
 **Console SOC 0.3 — sources en validation.** Les téléchargements ci-dessous correspondent encore à la version publiée 0.2.1 ; les nouvelles fonctions seront intégrées aux prochains paquets après leurs contrôles. Le code de collecte, d’analyse et de contrôle est commun à l’application et à la CLI. Le client utilise les API publiques : les moteurs privés SAWM, Basira, TSST et ODVL ne sont pas distribués. La matrice de couverture ci-dessous distingue les fonctions du client des validations système et Cloud à réaliser dans votre environnement.
+
+## Démo Docker Linux
+
+[**Basira Defense Agent 1.0.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English instructions](https://hub.docker.com/r/hajjar/basira-defense-agent#overview)
+
+Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
+
+Dans un **dossier vide**, sur un poste équipé de Docker avec des conteneurs Linux (amd64 ou arm64), de Docker Compose récent et de `curl`, exécutez ce bloc. Libérez le port local 8788 au préalable.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/7078f12639bfb45e8a15694758691aa1238bba40/demo/compose.yaml -o compose.yaml &&
+docker compose up --wait &&
+docker compose exec console python -B access.py
+```
+
+1. Lisez les conditions affichées et tapez `yes`. Saisissez l’identifiant de l’espace de démo (`mem_…`), celui de l’entité de service (`ent_…`), puis votre clé API Basira en saisie masquée. Ouvrez le lien privé affiché dans le terminal. Gardez-le confidentiel.
+2. Dans **Edit mandate**, fixez les actions autorisées. Lancez **Unusual client activity**, puis **Access after withdrawal** dans la même session. Dans **Reports**, comparez la mémoire rappelée, la décision, le contrôle des autorisations et le résultat HTTP mesuré.
+3. Exportez vos rapports, puis exécutez `docker compose down -v` dans le même dossier. Les enregistrements distants restent dans l’espace Basira.
+
+Utilisez une entité de test dédiée avec accès en lecture et écriture et les droits `sawm:run`, `events:write`, `tsst:recall` et `memory:recall`. L’image fournit le client et le laboratoire, sans clé Basira ni code des moteurs privés. Les appels HTTPS vers `basira-api.sawm.io` peuvent consommer des crédits. Le mandat et les observations sont transmis au service hébergé. La démonstration couvre uniquement le service de test, sans accès au noyau de l’hôte.
 
 ## Ce que l’agent fait pour vous
 
