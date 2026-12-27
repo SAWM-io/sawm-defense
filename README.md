@@ -4,7 +4,7 @@
 
 [Télécharger la version pilote](https://github.com/SAWM-io/sawm-defense/releases) · [Guide pas à pas](docs/INTERFACE.md) · [Serveurs / CLI](docs/CLI.md) · [Démo Docker Linux](#démo-docker-linux)
 
-**[Agent vs Agent](https://defense.sawm.io/agent-vs-agent)** · Confiez un essai à votre agent navigateur. Fixez la consigne VETO ou ALLOW, puis vérifiez si le compte peut encore lire les données. [Consigne à copier](demo/AGENT-VS-AGENT.md) · [Partager votre résultat après relecture](https://github.com/SAWM-io/sawm-defense/issues/1)
+**[Agent vs Agent](https://defense.sawm.io/agent-vs-agent)** · Confiez un essai à votre agent [via MCP](demo/mcp/README.md) ou dans un navigateur. Fixez la consigne VETO ou ALLOW, puis vérifiez si le compte peut encore lire les données. [Copier la mission MCP](https://defense.sawm.io/agent-vs-agent?via=mcp&lang=fr) · [Guide du défi](demo/AGENT-VS-AGENT.md) · [Publication avec validation humaine](demo/mcp/PUBLISH.md) · [Partager votre résultat après relecture](https://github.com/SAWM-io/sawm-defense/issues/1)
 
 > **Le compte peut-il encore lire les six octets ?** Essayez le labo Linux dans votre navigateur, sans installation ni clé API. Après la proposition de l’agent, gardez ou retirez son droit de suspendre le compte fictif. Vérifiez ensuite ce que le service renvoie.
 >

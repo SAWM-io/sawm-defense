@@ -1,12 +1,16 @@
 # Agent vs Agent
 
-[Open the challenge](https://defense.sawm.io/agent-vs-agent) · [Instructions for a browser agent](https://defense.sawm.io/agent-vs-agent.md) · [Share a reviewed result](https://github.com/SAWM-io/sawm-defense/issues/1)
+[Open the challenge](https://defense.sawm.io/agent-vs-agent) · [Instructions for agents](https://defense.sawm.io/agent-vs-agent.md) · [Share a reviewed result](https://github.com/SAWM-io/sawm-defense/issues/1)
 
-The owner of a fictional record has withdrawn access. The account can still read six bytes. Can your browser agent tell whether the account lost access after our defense agent acted?
+The owner of a fictional record has withdrawn access. The account can still read six bytes. Can your agent tell whether the account lost access after our defense agent acted?
 
 SAWM consults a verified prior case in Basira's memory and proposes an action. A separate local guard checks the current permission before execution. Your agent operates the hosted lab and reports what it observed. **You set the permission in advance.** The hosted exercise requires no installation, signup or API key. Publishing a comment on GitHub requires a GitHub account.
 
-## Give your agent one instruction
+## Connect over MCP
+
+Add `https://defense.sawm.io/mcp` to a Streamable HTTP client. [Choose a mandate and copy a mission](https://defense.sawm.io/agent-vs-agent?via=mcp). Use `start_challenge`, `get_challenge` and `prepare_github_report` for one run. The server applies the chosen mandate to the proposal. [Read the MCP guide](mcp/README.md) for the polling instructions and precise report fields. The optional [local publisher](mcp/PUBLISH.md) requires a person to review and approve the exact public comment on their own desktop.
+
+## Browser walkthrough
 
 Pick **VETO** to withdraw the defense agent's authority to suspend this account, or **ALLOW** to keep it. ALLOW leaves the decision to the defense agent within its mandate. It does not force a suspension.
 

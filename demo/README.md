@@ -2,7 +2,7 @@
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
-**[Agent vs Agent](https://defense.sawm.io/agent-vs-agent)** · Give your browser agent one decision, VETO or ALLOW. Can it tell whether the account still has access? [Copy the prompt and review the evidence](AGENT-VS-AGENT.md) · [Share your findings](https://github.com/SAWM-io/sawm-defense/issues/1)
+**[Agent vs Agent](https://defense.sawm.io/agent-vs-agent)** · Give your agent one instruction, VETO or ALLOW, [over MCP](mcp/README.md) or in a browser. Can it tell whether the account still has access? [Copy the MCP mission](https://defense.sawm.io/agent-vs-agent?via=mcp) · [Browser walkthrough](AGENT-VS-AGENT.md) · [Approve publication locally](mcp/PUBLISH.md) · [Share your findings](https://github.com/SAWM-io/sawm-defense/issues/1)
 
 > **Try the six-byte challenge in your browser** · [English](https://defense.sawm.io/?lang=en) · [Français](https://defense.sawm.io/?lang=fr) · [Русский](https://defense.sawm.io/?lang=ru) · [简体中文](https://defense.sawm.io/?lang=zh)
 >
