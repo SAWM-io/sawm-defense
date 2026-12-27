@@ -1,7 +1,7 @@
 name: basira-defense-demo
 
 x-restricted: &restricted
-  image: hajjar/basira-defense-agent@sha256:20560775a6b913d02c07831ac91a7d6c6dcc2e44fd232e8cf002df93552fdaa9
+  image: hajjar/basira-defense-agent@sha256:12d8a8d4d760eba2e52623e5994ca7f6012a7dcf6fc207ebf57682baf4207807
   read_only: true
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
