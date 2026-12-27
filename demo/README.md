@@ -2,6 +2,8 @@
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
+**[Agent vs Agent](https://defense.sawm.io/agent-vs-agent)** · Give your browser agent one decision, VETO or ALLOW. Can it tell whether the account still has access? [Copy the prompt and review the evidence](AGENT-VS-AGENT.md) · [Share your findings](https://github.com/SAWM-io/sawm-defense/issues/1)
+
 > **Try the six-byte challenge in your browser** · [English](https://defense.sawm.io/?lang=en) · [Français](https://defense.sawm.io/?lang=fr) · [Русский](https://defense.sawm.io/?lang=ru) · [简体中文](https://defense.sawm.io/?lang=zh)
 >
 > No installation or API key required for the hosted lab. After the agent proposes an action, keep or withdraw its permission to suspend the test account. Check the next read and [tell us what you observed](https://github.com/SAWM-io/sawm-defense/issues/1). The Docker steps below use your own Basira service key.
