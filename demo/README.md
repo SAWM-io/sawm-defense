@@ -1,4 +1,4 @@
-# SAWM Defense · Linux lab 1.0.0
+# SAWM Defense · Linux lab 1.1.0
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
@@ -12,16 +12,38 @@ You can review the [36-second mark](https://www.youtube.com/watch?v=nKS1AP9Ugcs&
 
 The console sends the mandate, observations and verified history to hosted APIs. Basira stores incident summaries. The [Free trial](https://basira.sawm.io/tarifs?lang=en) includes a total of €200 in memory credits for one 30-day trial after email verification. No card is required. AI model calls use a separate balance. [Get started](https://basira.sawm.io/inscription?lang=en).
 
+### Connect your own Basira account
+
+1. [Sign up](https://basira.sawm.io/inscription?lang=en), verify your email and [sign in to the console](https://basira.sawm.io/connexion?lang=en&next=/espace). Create a separate test project. Save its initial key securely, confirm and reopen the project. Copy the space ID (`mem_…`).
+2. Under project entities, create a **Service** named `lab-ledger`. Copy its entity ID (`ent_…`).
+3. Under advanced identities and permissions, create a **Service** principal named `lab-agent`. Select that principal and **lab-ledger** as the resource. Grant **read** and **write** only. Leave root access and administration off.
+4. Under **API keys**, select **lab-agent**, choose **Agent runtime + SAWM** and create a key. Save the secret now. It appears once. This [profile](https://basira.sawm.io/documentation?lang=en#defense-guide-acces) covers `sawm:run`, `events:write`, `tsst:recall` and `memory:recall`.
+
+When Docker prompts you, type `yes`, then enter the space ID, entity ID and this new service key in order. **Paste the secret only at the hidden terminal prompt.** One key covers both SAWM and Basira. Keep the local link private and revoke the lab key after testing.
+
+### Run the lab
+
+If you already use 1.0.0, export your reports, stop the old lab with `docker compose down` in its folder and download the new Compose file into an empty folder.
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/7078f12639bfb45e8a15694758691aa1238bba40/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
 
-1. Enter `yes`, a dedicated demo space ID, service entity ID and your own service key at the hidden prompt. Open the private link locally. [Required permissions](https://hub.docker.com/r/hajjar/basira-defense-agent).
+1. Open the private link printed by the terminal on the same computer.
 2. In **Edit mandate**, set the permissions and choose **Save mandate**. Select **Unusual client activity** and click **Run test**. Wait for the report. Repeat with **Access after withdrawal** in the same session.
 3. Check **Reports** for a prior case, the agent’s decision, the guard result and the measured HTTP response. Try removing permission to suspend. If prompted, use **Restore lab & verify**. A change must reach the guard before execution to veto a pending action. Outcomes vary.
-4. Save any reports locally. Run `docker compose down -v` in the same directory. Remote records remain in Basira.
+
+### Share one result (optional)
+
+In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
+
+The ten fields cover version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
+
+A random per-result code prevents duplicate submissions. Cloudflare sees the IP in transit for delivery. The receiver uses it temporarily to limit traffic and stores no IP in the report. The receiver at `defense-results.sawm.io` keeps up to 30 UTC calendar days. Our team periodically imports the summaries, receipt and day into a private tracker and Basira for review. These copies have separate retention. A receipt confirms delivery. It does not certify a run or identify a tester.
+
+Save any reports locally. Run `docker compose down -v` in the same directory. Remote records remain in Basira.
 
 **Share one observation** on [Telegram · SAWM&Basira](https://t.me/sawm_io) · [GitHub #1](https://github.com/SAWM-io/sawm-defense/issues/1). For example, after watching the recording, you could write `Defense 1.0.0 / veto / suspend / vetoed / HTTP 200, 6 bytes / I expected a human alert`. Say whether you watched the video or ran the lab. Please omit keys, private links, identifiers, full reports and customer information. The lab covers one disposable service.
 
@@ -33,16 +55,38 @@ docker compose exec console python -B access.py
 
 Консоль передаёт инструкции, наблюдения и проверенную историю в облачные API. Basira хранит сводки инцидентов. После подтверждения почты [пробный тариф](https://basira.sawm.io/tarifs?lang=ru) даёт в общей сложности 200 € на операции с памятью на один пробный период в 30 дней. Карта не нужна. Вызовы моделей ИИ оплачиваются с отдельного баланса. [Регистрация](https://basira.sawm.io/inscription?lang=ru).
 
+### Как подключить свой ключ Basira
+
+1. [Зарегистрируйтесь](https://basira.sawm.io/inscription?lang=ru), подтвердите адрес электронной почты и [войдите в консоль](https://basira.sawm.io/connexion?lang=ru&next=/espace). Создайте отдельный тестовый проект. Сохраните первый ключ в защищённом хранилище, подтвердите сохранение и снова откройте проект. Скопируйте идентификатор пространства (`mem_…`).
+2. В разделе сущностей проекта создайте **Сервис** с именем `lab-ledger`. Скопируйте идентификатор сущности (`ent_…`).
+3. В расширенных настройках доступа создайте субъект типа **Сервис** с именем `lab-agent`. Выберите этот субъект и ресурс **lab-ledger**. Разрешите только чтение и запись для этой сущности. Не давайте доступа к корню и прав администратора.
+4. В разделе ключей API выберите **lab-agent** и профиль **Среда выполнения агента + SAWM**. Создайте ключ и сразу сохраните секрет. Он появится только один раз. В [профиль](https://basira.sawm.io/documentation?lang=ru#defense-guide-acces) входят `sawm:run`, `events:write`, `tsst:recall` и `memory:recall`.
+
+В терминале Docker введите `yes`, затем идентификатор пространства, идентификатор сущности и новый ключ сервиса. **Вставляйте ключ только в поле со скрытым вводом.** Для SAWM и Basira достаточно одного ключа. Не делитесь локальной ссылкой. После теста отзовите ключ.
+
+### Запуск лаборатории
+
+Если у вас установлена версия 1.0.0, сохраните отчёты, выполните `docker compose down` в старой папке и загрузите новый файл Compose в пустую папку.
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/7078f12639bfb45e8a15694758691aa1238bba40/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
 
-1. Введите `yes`, идентификаторы тестового пространства и сервисной сущности, затем собственный ключ API. Ввод ключа скрыт. Откройте приватную ссылку на этом же компьютере. [Необходимые права](https://hub.docker.com/r/hajjar/basira-defense-agent).
+1. Откройте приватную ссылку из терминала на том же компьютере.
 2. Задайте полномочия в **Edit mandate** и нажмите **Save mandate**. Выберите **Unusual client activity**, нажмите **Run test** и дождитесь отчёта. В том же сеансе запустите **Access after withdrawal**.
 3. В **Reports** сравните запись из памяти, предложение агента, решение контроллера и ответ сервиса. Попробуйте отозвать право приостанавливать доступ. При необходимости нажмите **Restore lab & verify**. Чтобы запрет сработал, контроллер должен получить его до выполнения действия. Результаты могут отличаться.
-4. Сохраните отчёты у себя. Выполните `docker compose down -v` в той же папке. Удалённые записи останутся в Basira.
+
+### Как поделиться результатом по желанию
+
+В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
+
+Десять полей содержат версию, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
+
+Случайный код для каждого результата предотвращает дублирование. При передаче Cloudflare видит IP-адрес. Сервис временно использует его для ограничения частоты запросов и не сохраняет в отчёте. Сервис `defense-results.sawm.io` хранит сводки до 30 календарных дней по UTC. Команда регулярно переносит сводку, дату и номер квитанции в закрытый журнал и Basira для анализа. У этих копий отдельные сроки хранения. Квитанция подтверждает доставку. Она не доказывает запуск теста и не устанавливает личность участника.
+
+Сохраните отчёты у себя. Выполните `docker compose down -v` в той же папке. Удалённые записи останутся в Basira.
 
 **Напишите, что получилось** в [Telegram](https://t.me/sawm_io) или [на GitHub](https://github.com/SAWM-io/sawm-defense/issues/1). Укажите, смотрели ли вы видео или сами запускали тест. Отзыв по видео может выглядеть так `Defense 1.0.0 / запрет оператора / suspend / vetoed / HTTP 200, 6 байт / ждал уведомления дежурному`. Не публикуйте ключи, приватные ссылки, идентификаторы, полные отчёты и данные клиентов.
 
@@ -54,15 +98,37 @@ docker compose exec console python -B access.py
 
 控制台会将操作指令、观测数据和已核实的历史记录发送给云端 API。Basira 保存事件摘要。[免费试用](https://basira.sawm.io/tarifs?lang=zh)为期 30 天，验证邮箱后可获得总计 200 欧元的记忆服务额度，限一次，无需绑卡。AI 模型调用费用从通用余额另行扣除。[注册](https://basira.sawm.io/inscription?lang=zh)
 
+### 使用自己的 Basira 密钥
+
+1. [注册账户](https://basira.sawm.io/inscription?lang=zh)，验证邮箱后[登录控制台](https://basira.sawm.io/connexion?lang=zh&next=/espace)。新建独立的测试项目。将初始密钥存入安全的密钥管理器，确认保存后重新打开项目，复制空间 ID（`mem_…`）。
+2. 在项目实体中，创建名为 `lab-ledger` 的**服务**，复制实体 ID（`ent_…`）。
+3. 在高级身份和权限设置中，创建名为 `lab-agent` 的**服务**访问主体。选择该主体，将资源设为 **lab-ledger**，仅授予此实体的读写权限。不要选择根资源或授予管理权限。
+4. 在 **API 密钥**中选择 **lab-agent** 和**代理运行时 + SAWM**，创建新密钥。密钥只显示一次，请立即妥善保存。该[权限配置](https://basira.sawm.io/documentation?lang=zh#defense-guide-acces)包含 `sawm:run`、`events:write`、`tsst:recall` 和 `memory:recall`。
+
+按 Docker 终端提示输入 `yes`，然后依次输入空间 ID、实体 ID 和新建的服务密钥。**只在终端的隐藏输入提示处粘贴密钥。** SAWM 和 Basira 共用这一把密钥。请勿分享本地链接，测试结束后撤销测试密钥。
+
+### 运行实验
+
+如果已安装 1.0.0，请先导出报告，在原目录运行 `docker compose down` 停止旧版，再将新的 Compose 文件下载到空目录。
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/7078f12639bfb45e8a15694758691aa1238bba40/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
 
-1. 输入 `yes`，依次提供测试空间 ID、服务实体 ID 和自己的 API 服务密钥。密钥输入时不会显示。在同一台电脑打开终端给出的私密链接。[所需权限](https://hub.docker.com/r/hajjar/basira-defense-agent)
+1. 在同一台电脑打开终端显示的私密链接。
 2. 在 **Edit mandate** 设置权限，点击 **Save mandate** 保存。选择 **Unusual client activity**，点击 **Run test**，等待报告生成。在同一会话中运行 **Access after withdrawal**。
 3. 在 **Reports** 中对照历史记录、智能体建议、控制器决定和实际 HTTP 响应。可以尝试撤回暂停账户的权限。若有提示，请点击 **Restore lab & verify**。控制器必须在执行前收到权限变更，才能拦截待执行的操作。不同测试的结果可能不同。
-4. 将报告保存在本机。在同一目录运行 `docker compose down -v`。Basira 中的远程记录仍会保留。
+
+### 自愿分享单次测试结果
+
+在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
+
+十个字段分别记录版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
+
+每份结果都有一个随机防重码。传输时 Cloudflare 可以看到 IP 地址，接收服务会临时使用该地址限流，报告中不保存 IP。`defense-results.sawm.io` 最多保留 30 个 UTC 日历日的记录。团队会定期将摘要、日期和回执导入私有台账和 Basira 进行分析。这些副本有独立的保留期限。回执仅确认送达，无法证明实际运行情况或确定测试者身份。
+
+将报告保存在本机。在同一目录运行 `docker compose down -v`。Basira 中的远程记录仍会保留。
 
 **欢迎在 [GitHub](https://github.com/SAWM-io/sawm-defense/issues/1) 或 [Telegram](https://t.me/sawm_io) 留下反馈。** 请说明是观看了视频，还是亲自运行了实验。视频反馈示例为 `Defense 1.0.0 / 撤回权限 / suspend / vetoed / HTTP 200，6 字节 / 希望通知值班人员`。请勿公开密钥、私密链接、标识符、完整报告或客户信息。
