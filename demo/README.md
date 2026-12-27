@@ -2,6 +2,10 @@
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
+> **Try the six-byte challenge in your browser** · [English](https://defense.sawm.io/?lang=en) · [Français](https://defense.sawm.io/?lang=fr) · [Русский](https://defense.sawm.io/?lang=ru) · [简体中文](https://defense.sawm.io/?lang=zh)
+>
+> No installation or API key required for the hosted lab. After the agent proposes an action, keep or withdraw its permission to suspend the test account. Check the next read and [tell us what you observed](https://github.com/SAWM-io/sawm-defense/issues/1). The Docker steps below use your own Basira service key.
+
 [Docker Hub](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Compose](compose.yaml) · [Video · 00:36](https://www.youtube.com/watch?v=nKS1AP9Ugcs&t=36s) · [Telegram · SAWM&Basira](https://t.me/sawm_io) · [GitHub #1](https://github.com/SAWM-io/sawm-defense/issues/1)
 
 `hajjar/basira-defense-agent@sha256:716d72693703559456fe2e5a8855b940bb1635914a68202552689e4a47bbebcc`

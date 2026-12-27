@@ -4,6 +4,10 @@
 
 [Télécharger la version pilote](https://github.com/SAWM-io/sawm-defense/releases) · [Guide pas à pas](docs/INTERFACE.md) · [Serveurs / CLI](docs/CLI.md) · [Démo Docker Linux](#démo-docker-linux)
 
+> **Le compte peut-il encore lire les six octets ?** Essayez le labo Linux dans votre navigateur, sans installation ni clé API. Après la proposition de l’agent, gardez ou retirez son droit de suspendre le compte fictif. Vérifiez ensuite ce que le service renvoie.
+>
+> [English](https://defense.sawm.io/?lang=en) · [Français](https://defense.sawm.io/?lang=fr) · [Русский](https://defense.sawm.io/?lang=ru) · [简体中文](https://defense.sawm.io/?lang=zh) · [Partager une observation](https://github.com/SAWM-io/sawm-defense/issues/1)
+
 **Votre agent surveille, signale et intervient dans les limites que vous lui confiez.**
 
 Une application de défense pour **macOS, Linux et Windows**, le même service en **CLI pour les serveurs**. SAWM Defense relie les observations du poste à **SAWM Cloud**, à la mémoire **Basira**, au rappel **TSST** et au classement **ODVL**. Configurez votre espace et vos autorisations : la veille fonctionne ensuite sans attendre une question dans le chat.
