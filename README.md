@@ -12,7 +12,7 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.1.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.2.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
@@ -25,27 +25,41 @@ L’image fournit le client et le laboratoire, sans clé Basira ni code des mote
 3. Dans **Identités et droits avancés**, créez un principal de type **Service** nommé `lab-agent`. Sélectionnez ce principal et la ressource **lab-ledger**. Cochez uniquement **lire** et **écrire**, puis **Accorder**. Laissez de côté la racine et les droits d’administration.
 4. Dans **Clés API**, sélectionnez **lab-agent**, puis **Runtime agent + SAWM** et **Nouvelle clé**. Conservez le secret dès son affichage unique. Ce [profil](https://basira.sawm.io/documentation?lang=fr#defense-guide-acces) couvre `sawm:run`, `events:write`, `tsst:recall` et `memory:recall`.
 
-À l’invite de Docker, tapez `yes`, puis saisissez l’identifiant de l’espace, celui de l’entité et cette nouvelle clé de service. **Collez le secret uniquement à l’invite masquée du terminal.** Une seule clé suffit pour SAWM et Basira. Gardez le lien local privé et révoquez la clé de test après l’essai.
+### Mesure de l’utilisation
+
+Lorsque le terminal vous demande d’activer les décisions en direct, choisissez l’une des deux options.
+
+- Tapez `yes` pour inclure vos essais dans nos statistiques. Le laboratoire ajoute alors un en-tête commun à tous les participants, uniquement aux requêtes de décision et d’enregistrement de l’incident, `User-Agent: SAWM-Defense-Lab/1`.
+- Tapez `private` pour faire les mêmes essais sans ce marqueur et rester hors des statistiques du laboratoire.
+
+Ce marqueur n’ajoute aucune requête, aucun secret, aucun identifiant personnel ni aucune information sur votre appareil. L’authentification, les journaux d’audit de l’API et la facturation restent identiques. Aucun des deux choix n’envoie de rapport à notre équipe.
+
+À partir du journal d’audit existant, nous comptons les clés de service distinctes, hors équipe SAWM, sur les 30 derniers jours. Un essai compte lorsque Basira a bien enregistré l’incident après la décision. Nous comptons les clés qui ont servi à au moins un essai, à au moins deux essais même dans la même session, et à des essais sur au moins deux dates UTC distinctes. Une clé partagée compte une fois. Le nombre de personnes reste inconnu.
+
+Saisissez ensuite l’identifiant de l’espace, celui de l’entité et votre nouvelle clé de service. **Collez le secret uniquement à l’invite masquée du terminal.** Une seule clé suffit pour SAWM et Basira. Gardez le lien local privé et révoquez la clé de test après l’essai.
 
 ### Lancer la démo
 
-Vous utilisez déjà la version 1.0.0 ? Exportez vos rapports et arrêtez la démo avec `docker compose down` dans son dossier. Téléchargez le nouveau fichier Compose dans un dossier vide.
+Vous utilisez une version antérieure ? Exportez vos rapports et arrêtez la démo avec `docker compose down` dans son dossier. Téléchargez le nouveau fichier Compose dans un dossier vide.
 
 Dans un **dossier vide**, sur un poste équipé de Docker avec des conteneurs Linux (amd64 ou arm64), de Docker Compose récent et de `curl`, exécutez ce bloc. Libérez le port local 8788 au préalable.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
 
 1. Ouvrez sur ce poste le lien privé affiché dans le terminal.
 2. Dans **Edit mandate**, fixez les actions autorisées. Lancez **Unusual client activity**, puis **Access after withdrawal** dans la même session. Dans **Reports**, comparez la mémoire rappelée, la décision, le contrôle des autorisations et le résultat HTTP mesuré.
+
 ### Partager un résultat si vous le souhaitez
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Les dix champs indiquent la version, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets privés.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.2.0.
+
+Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets privés.
 
 Un code aléatoire par résultat évite les doublons. L’adresse IP transite par Cloudflare et sert temporairement à limiter le trafic. Elle ne figure pas dans le rapport. Le service `defense-results.sawm.io` conserve les envois au maximum 30 jours calendaires UTC. Nous importons régulièrement le résumé, le jour et le reçu dans un registre privé et dans Basira pour analyser les retours. Ces copies ont leur propre durée de conservation. Le reçu confirme la livraison. Il ne certifie ni l’essai ni l’identité du testeur.
 

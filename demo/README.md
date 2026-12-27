@@ -1,8 +1,10 @@
-# SAWM Defense · Linux lab 1.1.0
+# SAWM Defense · Linux lab 1.2.0
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
 [Docker Hub](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Compose](compose.yaml) · [Video · 00:36](https://www.youtube.com/watch?v=nKS1AP9Ugcs&t=36s) · [Telegram · SAWM&Basira](https://t.me/sawm_io) · [GitHub #1](https://github.com/SAWM-io/sawm-defense/issues/1)
+
+`hajjar/basira-defense-agent@sha256:716d72693703559456fe2e5a8855b940bb1635914a68202552689e4a47bbebcc`
 
 ## English
 
@@ -19,14 +21,25 @@ The console sends the mandate, observations and verified history to hosted APIs.
 3. Under advanced identities and permissions, create a **Service** principal named `lab-agent`. Select that principal and **lab-ledger** as the resource. Grant **read** and **write** only. Leave root access and administration off.
 4. Under **API keys**, select **lab-agent**, choose **Agent runtime + SAWM** and create a key. Save the secret now. It appears once. This [profile](https://basira.sawm.io/documentation?lang=en#defense-guide-acces) covers `sawm:run`, `events:write`, `tsst:recall` and `memory:recall`.
 
-When Docker prompts you, type `yes`, then enter the space ID, entity ID and this new service key in order. **Paste the secret only at the hidden terminal prompt.** One key covers both SAWM and Basira. Keep the local link private and revoke the lab key after testing.
+### Usage metrics
+
+When the terminal asks whether to enable live decisions, choose either option.
+
+- Type `yes` to include your tests in our usage counts. The lab adds the same `User-Agent: SAWM-Defense-Lab/1` header for everyone, only on the usual requests to make a decision and save the incident.
+- Type `private` to run the same tests without that marker or those counts.
+
+The marker needs no extra request and contains no secret, personal identifier or device information. Authentication, API audit logs and billing work the same way in both modes. Neither choice submits a report.
+
+We use the existing API audit log to count distinct service keys outside our team over the last 30 days. We count a test when Basira successfully stores the incident after a decision. We count how many keys were used for at least one test, how many for two or more tests (even in one session), and how many on two or more UTC dates. Several people can share one key, so these figures can’t tell us how many people ran the lab.
+
+Then enter the space ID, entity ID and new service key in order. **Paste the secret only at the hidden terminal prompt.** One key covers both SAWM and Basira. Keep the local link private and revoke the lab key after testing.
 
 ### Run the lab
 
-If you already use 1.0.0, export your reports, stop the old lab with `docker compose down` in its folder and download the new Compose file into an empty folder.
+If you use an earlier version, export your reports, stop the old lab with `docker compose down` in its folder and download the new Compose file into an empty folder.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -39,7 +52,9 @@ docker compose exec console python -B access.py
 
 In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
 
-The ten fields cover version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
+The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.2.0.
+
+The ten fields cover format version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
 
 A random per-result code prevents duplicate submissions. Cloudflare sees the IP in transit for delivery. The receiver uses it temporarily to limit traffic and stores no IP in the report. The receiver at `defense-results.sawm.io` keeps up to 30 UTC calendar days. Our team periodically imports the summaries, receipt and day into a private tracker and Basira for review. These copies have separate retention. A receipt confirms delivery. It does not certify a run or identify a tester.
 
@@ -62,14 +77,25 @@ Save any reports locally. Run `docker compose down -v` in the same directory. Re
 3. В расширенных настройках доступа создайте субъект типа **Сервис** с именем `lab-agent`. Выберите этот субъект и ресурс **lab-ledger**. Разрешите только чтение и запись для этой сущности. Не давайте доступа к корню и прав администратора.
 4. В разделе ключей API выберите **lab-agent** и профиль **Среда выполнения агента + SAWM**. Создайте ключ и сразу сохраните секрет. Он появится только один раз. В [профиль](https://basira.sawm.io/documentation?lang=ru#defense-guide-acces) входят `sawm:run`, `events:write`, `tsst:recall` и `memory:recall`.
 
-В терминале Docker введите `yes`, затем идентификатор пространства, идентификатор сущности и новый ключ сервиса. **Вставляйте ключ только в поле со скрытым вводом.** Для SAWM и Basira достаточно одного ключа. Не делитесь локальной ссылкой. После теста отзовите ключ.
+### Статистика использования
+
+В ответ на первый запрос в терминале выберите режим. В обоих случаях агент принимает решения через API.
+
+- Введите `yes`, чтобы мы учитывали ваши тесты в статистике. Только в обычные запросы на принятие решения и сохранение инцидента добавляется общий для всех заголовок `User-Agent: SAWM-Defense-Lab/1`.
+- Введите `private`, чтобы провести те же тесты без этой метки и без участия в статистике лаборатории.
+
+Метка не требует отдельного запроса и не содержит секретов, личных идентификаторов или данных об устройстве. Аутентификация, аудит API и оплата в обоих режимах одинаковы. Ни один из вариантов не отправляет нам отчёт.
+
+По журналу аудита API мы считаем уникальные сервисные ключи за последние 30 дней, исключая ключи нашей команды. Тест засчитывается, когда после решения агента Basira успешно сохраняет запись об инциденте. Считаем, сколько ключей использовали хотя бы для одного теста, для двух и более тестов даже за один сеанс и для тестов хотя бы в два разных дня по UTC. Общий ключ учитывается один раз, поэтому число участников по этим данным определить нельзя.
+
+Затем введите идентификатор пространства, идентификатор сущности и новый ключ сервиса. **Вставляйте ключ только в поле со скрытым вводом.** Для SAWM и Basira достаточно одного ключа. Не делитесь локальной ссылкой. После теста отзовите ключ.
 
 ### Запуск лаборатории
 
-Если у вас установлена версия 1.0.0, сохраните отчёты, выполните `docker compose down` в старой папке и загрузите новый файл Compose в пустую папку.
+Если у вас установлена предыдущая версия, сохраните отчёты, выполните `docker compose down` в старой папке и загрузите новый файл Compose в пустую папку.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -82,7 +108,9 @@ docker compose exec console python -B access.py
 
 В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
 
-Десять полей содержат версию, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
+Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.2.0.
+
+Десять полей содержат версию формата, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
 
 Случайный код для каждого результата предотвращает дублирование. При передаче Cloudflare видит IP-адрес. Сервис временно использует его для ограничения частоты запросов и не сохраняет в отчёте. Сервис `defense-results.sawm.io` хранит сводки до 30 календарных дней по UTC. Команда регулярно переносит сводку, дату и номер квитанции в закрытый журнал и Basira для анализа. У этих копий отдельные сроки хранения. Квитанция подтверждает доставку. Она не доказывает запуск теста и не устанавливает личность участника.
 
@@ -105,14 +133,25 @@ docker compose exec console python -B access.py
 3. 在高级身份和权限设置中，创建名为 `lab-agent` 的**服务**访问主体。选择该主体，将资源设为 **lab-ledger**，仅授予此实体的读写权限。不要选择根资源或授予管理权限。
 4. 在 **API 密钥**中选择 **lab-agent** 和**代理运行时 + SAWM**，创建新密钥。密钥只显示一次，请立即妥善保存。该[权限配置](https://basira.sawm.io/documentation?lang=zh#defense-guide-acces)包含 `sawm:run`、`events:write`、`tsst:recall` 和 `memory:recall`。
 
-按 Docker 终端提示输入 `yes`，然后依次输入空间 ID、实体 ID 和新建的服务密钥。**只在终端的隐藏输入提示处粘贴密钥。** SAWM 和 Basira 共用这一把密钥。请勿分享本地链接，测试结束后撤销测试密钥。
+### 使用统计
+
+终端首次询问是否启用实时决策时，请选择一种方式。两种方式都会调用 API 进行实时决策。
+
+- 输入 `yes`，允许我们将测试计入使用统计。只有请求决策和保存事件记录时，才会在原有请求中加入所有人共用的请求头 `User-Agent: SAWM-Defense-Lab/1`。
+- 输入 `private`，可照常测试。请求中不会加入该标记，测试也不会计入实验室的使用统计。
+
+该标记不会增加请求次数，也不包含密钥、个人标识或设备信息。两种方式下，身份验证、API 审计和计费均保持不变。选择任一方式都不会向我们提交报告。
+
+我们根据现有的 API 审计日志，统计最近 30 天内使用过的服务密钥数量，按密钥去重并排除团队内部密钥。只有智能体做出决策且 Basira 成功保存事件记录，才算一次测试。我们分别统计至少测试一次、至少测试两次（同一会话也算），以及至少在两个不同的 UTC 日期测试过的密钥数。多人共用一把密钥只算一把，因此无法据此推算测试人数。
+
+随后依次输入空间 ID、实体 ID 和新建的服务密钥。**只在终端的隐藏输入提示处粘贴密钥。** SAWM 和 Basira 共用这一把密钥。请勿分享本地链接，测试结束后撤销测试密钥。
 
 ### 运行实验
 
-如果已安装 1.0.0，请先导出报告，在原目录运行 `docker compose down` 停止旧版，再将新的 Compose 文件下载到空目录。
+如果已安装旧版，请先导出报告，在原目录运行 `docker compose down` 停止旧版，再将新的 Compose 文件下载到空目录。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/451a4e23335e04abd82624f3e239b27326c08fb4/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -125,7 +164,9 @@ docker compose exec console python -B access.py
 
 在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
 
-十个字段分别记录版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
+`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.2.0。
+
+十个字段分别记录格式版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
 
 每份结果都有一个随机防重码。传输时 Cloudflare 可以看到 IP 地址，接收服务会临时使用该地址限流，报告中不保存 IP。`defense-results.sawm.io` 最多保留 30 个 UTC 日历日的记录。团队会定期将摘要、日期和回执导入私有台账和 Basira 进行分析。这些副本有独立的保留期限。回执仅确认送达，无法证明实际运行情况或确定测试者身份。
 
