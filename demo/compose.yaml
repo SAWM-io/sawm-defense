@@ -1,7 +1,7 @@
 name: basira-defense-demo
 
 x-restricted: &restricted
-  image: hajjar/basira-defense-agent@sha256:f37cf4be27644c02be737f2f55e8c7b03ec98c477782f35cb093740e033dfe01
+  image: hajjar/basira-defense-agent@sha256:31a854013afbf98c020ead098e9f1c2e90fe1d00d9809545daf9d6ac3747658d
   read_only: true
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
@@ -24,9 +24,9 @@ services:
     healthcheck:
       test: ["CMD", "python", "-B", "wire.py"]
       interval: 10s
-      start_interval: 1s
-      start_period: 10s
-      timeout: 3s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 6s
       retries: 3
   console:
     <<: *restricted
@@ -40,9 +40,9 @@ services:
     healthcheck:
       test: ["CMD", "python", "-B", "-c", "import http.client as h; c=h.HTTPConnection('127.0.0.1',8788,timeout=2); c.request('GET','/health'); assert c.getresponse().status==200"]
       interval: 15s
-      start_interval: 1s
-      start_period: 8s
-      timeout: 3s
+      start_interval: 2s
+      start_period: 20s
+      timeout: 6s
       retries: 3
 
 volumes:
