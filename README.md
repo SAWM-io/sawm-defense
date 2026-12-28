@@ -18,46 +18,54 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.3.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.4.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
-L’image fournit le client et le laboratoire, sans clé Basira ni code des moteurs privés. Les appels HTTPS vers `basira-api.sawm.io` peuvent consommer des crédits. Le mandat et les observations sont transmis au service hébergé. La démonstration couvre uniquement le service de test, sans accès au noyau de l’hôte.
+**[Tester avec votre compte Basira](https://basira.sawm.io/defense-lab?lang=fr)** · Rejouez la même panne et examinez les éléments qui ont guidé la seconde décision. Chaque compte personnel Free avec adresse e-mail vérifiée bénéficie **une seule fois de 10 décisions SAWM offertes** dans le labo Docker. À l’activation, prévoyez au moins 1 crédit mémoire et 2 h 05 d’essai disponibles, sans abonnement ni solde payant. Le projet créé pour ce labo reste réservé aux crédits mémoire d’essai. Le mode gratuit ne débite jamais le solde d’IA payant et ne bascule pas en mode payant. Un nouveau code ne renouvelle pas le quota.
 
-### Utiliser votre propre clé Basira
+### Lancer la démo
+
+Utilisez un poste de confiance avec Docker et des conteneurs Linux (amd64 ou arm64), Docker Compose v2 récent, un terminal interactif, `curl`, une connexion internet et le port local 8788 libre. L’interface et les rapports sont en anglais. Si vous utilisiez une version précédente, exportez vos rapports puis exécutez `docker compose down` dans son dossier. Lancez ces commandes dans un **dossier vide**.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/f166b7f9a2bddbcfb074f20339c5a6a4632c21ae/demo/compose.yaml -o compose.yaml &&
+docker compose up --wait &&
+docker compose exec console python -B access.py
+```
+
+### Choisir le comptage et connecter le labo
+
+1. Tapez `yes` pour autoriser le comptage des premiers essais et des réutilisations sur 30 jours ou `private` pour le désactiver. Avec `yes`, les requêtes de décision et d’enregistrement portent le marqueur commun `User-Agent: SAWM-Defense-Lab/1`. Les comptes Free ayant terminé un essai sont comptés séparément des clés manuelles, y compris les inscriptions depuis la page du labo. Le journal d’audit de Basira permet de compter les clés de service. Une clé peut être partagée ou remplacée. Les journaux habituels de l’API et le quota ou la facturation du mode choisi restent applicables. Aucun de ces choix n’envoie un rapport.
+2. À la deuxième invite, **appuyez sur Entrée**. Ouvrez sur ce poste le lien privé affiché par le terminal. Cliquez sur **Test with your own Basira account — Free**. Connectez-vous ou créez un compte et vérifiez votre adresse e-mail.
+3. Sur la [page Basira](https://basira.sawm.io/defense-lab?lang=fr), cliquez sur **Autoriser l’accès et obtenir mon code**. Basira crée un projet dédié si nécessaire et accorde au labo un accès en lecture et en écriture limité à ce projet pendant deux heures.
+4. Sous cinq minutes, collez le code à usage unique dans **Temporary lab code** sur le tableau de bord local et cliquez sur **Connect**. Un nouveau code remplace la session précédente. Pour arrêter l’accès, cliquez sur **Révoquer l’accès du labo** sur la page Basira.
+
+**Depuis le terminal**, vous pouvez aussi taper `code` à la deuxième invite. Demandez le code sur la page Basira et saisissez-le à l’invite masquée. Le terminal affiche ensuite le lien privé. Gardez le code, la clé et ce lien hors des messages, captures et lignes de commande.
+
+### Tester une panne puis la rejouer avec la mémoire Basira
+
+1. Dans **Edit mandate**, choisissez d’autoriser ou non **Restart the ledger**, puis cliquez sur **Save mandate**. Le texte du mandat est fixe en mode gratuit. Vous contrôlez les actions déléguées.
+2. Sélectionnez **Unplanned outage** puis **Run test**. Attendez le rapport et relevez la proposition de SAWM, la décision du contrôleur et la disponibilité du service.
+3. Une fois le dernier cas enregistré, cliquez sur **Restore lab & verify** si nécessaire. Conservez les mêmes droits et la même session, puis choisissez **Run again with memory**. Ce nouvel essai consomme une décision supplémentaire. Si le bouton manque, vérifiez l’enregistrement du dernier cas, l’état du labo, le quota et la durée de la session.
+4. Dans **Reports**, comparez les deux résultats HTTP. Quel précédent Basira a-t-elle retrouvé ? SAWM l’a-t-il cité ? Une citation seule ne prouve pas l’influence de la mémoire sur la décision.
+
+Pour tester les droits d’accès, enchaînez **Unusual client activity** et **Access after withdrawal** dans la même session. Comparez le code HTTP et le nombre d’octets renvoyés.
+
+### Option facturée à l’usage avec une clé de service
+
+Cette option nécessite une clé dédiée. Préparez-la avant d’ouvrir une nouvelle session.
 
 1. [Créez un compte](https://basira.sawm.io/inscription?lang=fr), validez votre adresse e-mail et [ouvrez la console](https://basira.sawm.io/connexion?lang=fr&next=/espace). Créez un projet de test séparé. Conservez sa clé initiale dans un coffre, confirmez et rouvrez le projet. Copiez l’identifiant de l’espace (`mem_…`).
 2. Dans **Entités du projet**, créez un **Service** nommé `lab-ledger`. Copiez son identifiant (`ent_…`).
 3. Dans **Identités et droits avancés**, créez un principal de type **Service** nommé `lab-agent`. Sélectionnez ce principal et la ressource **lab-ledger**. Cochez uniquement **lire** et **écrire**, puis **Accorder**. Laissez de côté la racine et les droits d’administration.
 4. Dans **Clés API**, sélectionnez **lab-agent**, puis **Runtime agent + SAWM** et **Nouvelle clé**. Conservez le secret dès son affichage unique. Ce [profil](https://basira.sawm.io/documentation?lang=fr#defense-guide-acces) couvre `sawm:run`, `events:write`, `tsst:recall` et `memory:recall`.
 
-### Mesure de l’utilisation
+À la deuxième invite, entrez l’identifiant d’espace (`mem_…`) puis celui de l’entité de service (`ent_…`). **Collez la clé uniquement à l’invite masquée.** Ouvrez le lien privé sur ce poste. Le premier incident vérifie les droits. Les appels peuvent consommer des crédits. Révoquez la clé après l’essai.
 
-Lorsque le terminal vous demande d’activer les décisions en direct, choisissez l’une des deux options.
+### Données transmises
 
-- Tapez `yes` pour inclure vos essais dans nos statistiques. Le laboratoire ajoute alors un en-tête commun à tous les participants, uniquement aux requêtes de décision et d’enregistrement de l’incident, `User-Agent: SAWM-Defense-Lab/1`.
-- Tapez `private` pour faire les mêmes essais sans ce marqueur et rester hors des statistiques du laboratoire.
-
-Ce marqueur n’ajoute aucune requête, aucun secret, aucun identifiant personnel ni aucune information sur votre appareil. L’authentification, les journaux d’audit de l’API et la facturation restent identiques. Aucun des deux choix n’envoie de rapport à notre équipe.
-
-À partir du journal d’audit existant, nous comptons les clés de service distinctes, hors équipe SAWM, sur les 30 derniers jours. Un essai compte lorsque Basira a bien enregistré l’incident après la décision. Nous comptons les clés qui ont servi à au moins un essai, à au moins deux essais même dans la même session, et à des essais sur au moins deux dates UTC distinctes. Une clé partagée compte une fois. Le nombre de personnes reste inconnu.
-
-Saisissez ensuite l’identifiant de l’espace, celui de l’entité et votre nouvelle clé de service. **Collez le secret uniquement à l’invite masquée du terminal.** Une seule clé suffit pour SAWM et Basira. Gardez le lien local privé et révoquez la clé de test après l’essai.
-
-### Lancer la démo
-
-Vous utilisez une version antérieure ? Exportez vos rapports et arrêtez la démo avec `docker compose down` dans son dossier. Téléchargez le nouveau fichier Compose dans un dossier vide.
-
-Dans un **dossier vide**, sur un poste équipé de Docker avec des conteneurs Linux (amd64 ou arm64), de Docker Compose récent et de `curl`, exécutez ce bloc. Libérez le port local 8788 au préalable.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/11832758dd9ecf07e89a5bac815f53ae84bea874/demo/compose.yaml -o compose.yaml &&
-docker compose up --wait &&
-docker compose exec console python -B access.py
-```
-
-1. Ouvrez sur ce poste le lien privé affiché dans le terminal.
-2. Dans **Edit mandate**, fixez les actions autorisées. Lancez **Unusual client activity**, puis **Access after withdrawal** dans la même session. Dans **Reports**, comparez la mémoire rappelée, la décision, le contrôle des autorisations et le résultat HTTP mesuré.
+Utilisez uniquement des données fictives. La console transmet par HTTPS le mandat, les observations et les précédents vérifiés à `basira.sawm.io` en mode gratuit ou à `basira-api.sawm.io` avec une clé de service. Basira conserve les résumés d’incidents. L’image contient le client et le labo, sans clé Basira ni code des moteurs privés. La console utilise le jeton de session ou la clé de service pour authentifier les requêtes et en conserve une copie temporaire. L’intervention se limite au service de test et n’accède pas au noyau de l’hôte.
 
 ### Vérifier le suivi après un veto
 
@@ -71,9 +79,9 @@ Le rapport local complet conserve l’historique des contrôles. Le résumé **S
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.3.0.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.4.0.
 
-Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets privés.
+Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets, le code et le lien privé pour vous.
 
 Un code aléatoire par résultat évite les doublons. L’adresse IP transite par Cloudflare et sert temporairement à limiter le trafic. Elle ne figure pas dans le rapport. Le service `defense-results.sawm.io` conserve les envois au maximum 30 jours calendaires UTC. Nous importons régulièrement le résumé, le jour et le reçu dans un registre privé et dans Basira pour analyser les retours. Ces copies ont leur propre durée de conservation. Le reçu confirme la livraison. Il ne certifie ni l’essai ni l’identité du testeur.
 
