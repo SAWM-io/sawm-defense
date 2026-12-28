@@ -18,7 +18,7 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.4.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.4.1 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
@@ -29,7 +29,7 @@ Testez la défense d’un service Linux isolé avec des données fictives. SAWM 
 Utilisez un poste de confiance avec Docker et des conteneurs Linux (amd64 ou arm64), Docker Compose v2 récent, un terminal interactif, `curl`, une connexion internet et le port local 8788 libre. L’interface et les rapports sont en anglais. Si vous utilisiez une version précédente, exportez vos rapports puis exécutez `docker compose down` dans son dossier. Lancez ces commandes dans un **dossier vide**.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/f166b7f9a2bddbcfb074f20339c5a6a4632c21ae/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -79,7 +79,7 @@ Le rapport local complet conserve l’historique des contrôles. Le résumé **S
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.4.0.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.4.1.
 
 Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets, le code et le lien privé pour vous.
 

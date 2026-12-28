@@ -1,4 +1,4 @@
-# SAWM Defense · Linux lab 1.4.0
+# SAWM Defense · Linux lab 1.4.1
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
@@ -19,7 +19,7 @@
 Use a trusted computer with Linux containers (amd64 or arm64), recent Docker Compose v2 with `--wait` and `start_interval`, an interactive terminal, curl, internet access and local port 8788 free. The dashboard and reports are in English. Export reports from any previous version and run `docker compose down` in its folder. Run this block in an **empty directory**.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/f166b7f9a2bddbcfb074f20339c5a6a4632c21ae/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -69,7 +69,7 @@ To test the other path, click **Take ownership** after the reminder. This stops 
 
 In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
 
-The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.4.0.
+The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.4.1.
 
 The ten fields cover format version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
 
@@ -88,7 +88,7 @@ Save any reports locally. Run `docker compose down -v` in the same directory. Re
 Используйте доверенный компьютер, Docker с контейнерами Linux (amd64 или arm64), современный Docker Compose v2, интерактивный терминал, `curl`, интернет и свободный порт 8788. Интерфейс и отчёты на английском. При обновлении сохраните отчёты и выполните `docker compose down` в старой папке. Выполните команды в **пустой папке**.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/f166b7f9a2bddbcfb074f20339c5a6a4632c21ae/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -138,7 +138,7 @@ docker compose exec console python -B access.py
 
 В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
 
-Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.4.0.
+Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.4.1.
 
 Десять полей содержат версию формата, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
 
@@ -157,7 +157,7 @@ docker compose exec console python -B access.py
 请使用可信电脑，准备好 Docker、Linux 容器（amd64 或 arm64）、近期版本的 Docker Compose v2、交互式终端、`curl` 和网络连接，确保本机 8788 端口空闲。界面和报告使用英语。升级前请先导出报告，在旧目录运行 `docker compose down`。在**空目录**内运行以下命令。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/f166b7f9a2bddbcfb074f20339c5a6a4632c21ae/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -207,7 +207,7 @@ docker compose exec console python -B access.py
 
 在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
 
-`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.4.0。
+`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.4.1。
 
 十个字段分别记录格式版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
 
