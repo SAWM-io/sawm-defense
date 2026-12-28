@@ -1,4 +1,4 @@
-# SAWM Defense · Linux lab 1.2.0
+# SAWM Defense · Linux lab 1.3.0
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
@@ -10,7 +10,7 @@
 
 [Docker Hub](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Compose](compose.yaml) · [Video · 00:36](https://www.youtube.com/watch?v=nKS1AP9Ugcs&t=36s) · [Telegram · SAWM&Basira](https://t.me/sawm_io) · [GitHub #1](https://github.com/SAWM-io/sawm-defense/issues/1)
 
-`hajjar/basira-defense-agent@sha256:716d72693703559456fe2e5a8855b940bb1635914a68202552689e4a47bbebcc`
+`hajjar/basira-defense-agent@sha256:17e91625ed896cbde36c85f65b5c31ac26110a7302ab09378cd7e5bbedb44fd4`
 
 ## English
 
@@ -45,7 +45,7 @@ Then enter the space ID, entity ID and new service key in order. **Paste the sec
 If you use an earlier version, export your reports, stop the old lab with `docker compose down` in its folder and download the new Compose file into an empty folder.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/11832758dd9ecf07e89a5bac815f53ae84bea874/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -54,11 +54,19 @@ docker compose exec console python -B access.py
 2. In **Edit mandate**, set the permissions and choose **Save mandate**. Select **Unusual client activity** and click **Run test**. Wait for the report. Repeat with **Access after withdrawal** in the same session.
 3. Check **Reports** for a prior case, the agent’s decision, the guard result and the measured HTTP response. Try removing permission to suspend. If prompted, use **Restore lab & verify**. A change must reach the guard before execution to veto a pending action. Outcomes vary.
 
+### Test the new follow-up after a veto
+
+1. If prompted, use **Restore lab & verify** to reset the previous test. In **Edit mandate**, enable **Suspend lab access** and save. Run **Access after withdrawal**. While SAWM is assessing the case, reopen **Edit mandate**, clear **Suspend lab access** and click **Save mandate**. Check for **Action vetoed**. If the change came too late, record the actual outcome.
+2. If account A can still read the six bytes, check **Local incident queue**. Leave Docker running and wait before restoring the lab. The guard checks the same account again **30 and 90 seconds after the veto**, even if you close the tab.
+3. If the read succeeds and the case is unclaimed, the first check queues one on-call reminder. A successful second check on an unclaimed case alerts the simulated CISO. Both alerts stay in the lab. No email is sent.
+
+To test the other path, click **Take ownership** after the reminder. This stops further alerts and leaves access unchanged. A new HTTP 403 with zero bytes stops follow-up. An inconclusive read still needs review. The full local report includes the timeline. **Share my result** keeps the original measurement and omits the timeline.
+
 ### Share one result (optional)
 
 In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
 
-The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.2.0.
+The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.3.0.
 
 The ten fields cover format version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
 
@@ -101,7 +109,7 @@ Save any reports locally. Run `docker compose down -v` in the same directory. Re
 Если у вас установлена предыдущая версия, сохраните отчёты, выполните `docker compose down` в старой папке и загрузите новый файл Compose в пустую папку.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/11832758dd9ecf07e89a5bac815f53ae84bea874/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -110,11 +118,19 @@ docker compose exec console python -B access.py
 2. Задайте полномочия в **Edit mandate** и нажмите **Save mandate**. Выберите **Unusual client activity**, нажмите **Run test** и дождитесь отчёта. В том же сеансе запустите **Access after withdrawal**.
 3. В **Reports** сравните запись из памяти, предложение агента, решение контроллера и ответ сервиса. Попробуйте отозвать право приостанавливать доступ. При необходимости нажмите **Restore lab & verify**. Чтобы запрет сработал, контроллер должен получить его до выполнения действия. Результаты могут отличаться.
 
+### Проверка доступа после запрета
+
+1. Если предыдущий тест требует восстановления, нажмите **Restore lab & verify**. В **Edit mandate** включите **Suspend lab access** и сохраните настройки. Запустите **Access after withdrawal**. Пока SAWM анализирует ситуацию, снова откройте **Edit mandate**, снимите флажок **Suspend lab access** и нажмите **Save mandate**. Убедитесь, что появилось сообщение **Action vetoed**.
+2. Если учётная запись A всё ещё позволяет прочитать шесть байт, откройте **Local incident queue**. Оставьте Docker запущенным и пока не восстанавливайте лабораторию. Даже при закрытой вкладке контроллер повторит проверку через **30 и 90 секунд после запрета**. Если данные по-прежнему доступны и никто не взял инцидент в работу, в очереди появится сначала напоминание дежурному, затем уведомление для руководителя службы ИБ. Оба уведомления остаются в лаборатории. Письма не отправляются.
+3. Чтобы проверить другой сценарий, нажмите **Take ownership** после напоминания. Это остановит уведомления, права доступа останутся прежними. Ответ HTTP 403 без данных также завершает проверки. Если измерение не удалось, доступ ещё нужно проверить.
+
+История проверок доступна в полном локальном отчёте. В **Share my result** остаётся исходное измерение без этой истории.
+
 ### Как поделиться результатом по желанию
 
 В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
 
-Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.2.0.
+Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.3.0.
 
 Десять полей содержат версию формата, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
 
@@ -157,7 +173,7 @@ docker compose exec console python -B access.py
 如果已安装旧版，请先导出报告，在原目录运行 `docker compose down` 停止旧版，再将新的 Compose 文件下载到空目录。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/11832758dd9ecf07e89a5bac815f53ae84bea874/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -166,11 +182,19 @@ docker compose exec console python -B access.py
 2. 在 **Edit mandate** 设置权限，点击 **Save mandate** 保存。选择 **Unusual client activity**，点击 **Run test**，等待报告生成。在同一会话中运行 **Access after withdrawal**。
 3. 在 **Reports** 中对照历史记录、智能体建议、控制器决定和实际 HTTP 响应。可以尝试撤回暂停账户的权限。若有提示，请点击 **Restore lab & verify**。控制器必须在执行前收到权限变更，才能拦截待执行的操作。不同测试的结果可能不同。
 
+### 测试否决后的跟进流程
+
+1. 如果上一次测试提示需要恢复，请先点击 **Restore lab & verify**。打开 **Edit mandate**，勾选 **Suspend lab access** 并保存。运行 **Access after withdrawal**。在 SAWM 分析期间重新打开 **Edit mandate**，取消勾选 **Suspend lab access**，点击 **Save mandate**，确认界面显示 **Action vetoed**。
+2. 如果账户 A 仍能读取 6 字节，请查看 **Local incident queue**。保持 Docker 运行，暂时不要重置实验。即使关闭浏览器标签页，控制器也会在否决后的 **30 秒和 90 秒**再次检查同一账户。若读取仍然成功且无人接手，首次检查会在队列中提醒值班人员，第二次检查会通知模拟的首席信息安全官。两次通知都只保留在实验环境内，不会发送邮件。
+3. 如需测试另一条路径，请在首次提醒后点击 **Take ownership**。接手后，系统会停止后续通知，账户权限保持不变。若返回 HTTP 403 且响应为 0 字节，系统也会停止跟进。若未能获得有效结果，仍需核查访问权限。
+
+本地完整报告会保留跟进记录。**Share my result** 保留首次测量结果，不包含跟进记录。
+
 ### 自愿分享单次测试结果
 
 在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
 
-`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.2.0。
+`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.3.0。
 
 十个字段分别记录格式版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
 

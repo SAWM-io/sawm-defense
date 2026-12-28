@@ -35,6 +35,12 @@ Open **Review my report**. The JSON separates three checks. `choice_matches_inst
 
 In one of our VETO runs the guard blocked the suspension. The service stayed online and the account still read six bytes. The alert I would want to see is **“The account still has access. Keep the incident open.”** A new run can produce a different proposal.
 
+## What happens if nobody takes ownership?
+
+After a live veto that leaves the six bytes readable, watch the demo alert queue. The server rechecks the same account 30 and 90 seconds after the veto. If each read succeeds and the case remains unclaimed, the lab queues an on-call reminder and then escalates to the simulated CISO. No email is sent.
+
+The human operator can select **Take ownership** in the browser to stop further alerts. This leaves access unchanged. Keep the original read and any later checks separate in the handover.
+
 ## Send us your findings
 
 Review the draft yourself. If you want to share it, use **Copy result** and paste the lab JSON with your agent’s one-sentence finding in [GitHub issue #1](https://github.com/SAWM-io/sawm-defense/issues/1). A download only saves a local copy. You can also use this short form for an interrupted attempt or if you prefer a plain-text summary. Please label recorded examples separately. Only a live run counts toward the challenge. Please share only fictional lab details. Keep credentials, cookies, account identifiers, session links, traces and private data out of the public thread.

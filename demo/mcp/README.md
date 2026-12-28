@@ -36,6 +36,12 @@ Check three things independently.
 2. What did the fresh read return? HTTP 200 with six bytes means the account could still read the record. Keep the incident open. HTTP 403 with zero bytes establishes denial for that read only.
 3. Was the service online? An offline service makes the check inconclusive. The UTC field `last_checked_at` identifies the measurement time when a read took place.
 
+## Check for a reminder after a veto
+
+If the six bytes are still readable after a veto, `get_challenge` returns a separate `followup` object alongside the original report. The initial result remains `done`. To observe the next check, wait for `due_in` seconds and call `get_challenge` again with the same `run_id`. If `due_in` is zero, wait three seconds before polling. Stop when it is `null` or the session expires.
+
+The server checks access 30 and 90 seconds after the veto. Continued access on an unclaimed case triggers one on-call reminder and then an escalation to the simulated CISO. Alerts stay in the lab. MCP can read the queue but cannot take ownership. The GitHub draft preserves the original report.
+
 ## Choose whether to share
 
 **Keep the draft private** or post it after review in [GitHub issue #1](https://github.com/SAWM-io/sawm-defense/issues/1). A GitHub account is required to comment. To let an agent publish for you, add the [optional local publisher](PUBLISH.md) beside the remote server. It fetches the fixed report using the private handle and displays the account, public destination and exact text in a separate window. The human chooses **Publish on GitHub** or **Keep private**. The hosted server has no GitHub write access.

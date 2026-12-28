@@ -18,7 +18,7 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.2.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.3.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
@@ -51,7 +51,7 @@ Vous utilisez une version antérieure ? Exportez vos rapports et arrêtez la dé
 Dans un **dossier vide**, sur un poste équipé de Docker avec des conteneurs Linux (amd64 ou arm64), de Docker Compose récent et de `curl`, exécutez ce bloc. Libérez le port local 8788 au préalable.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/508a89e176b18cc2a81eda07273f7d82a15e0da9/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/11832758dd9ecf07e89a5bac815f53ae84bea874/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec console python -B access.py
 ```
@@ -59,11 +59,19 @@ docker compose exec console python -B access.py
 1. Ouvrez sur ce poste le lien privé affiché dans le terminal.
 2. Dans **Edit mandate**, fixez les actions autorisées. Lancez **Unusual client activity**, puis **Access after withdrawal** dans la même session. Dans **Reports**, comparez la mémoire rappelée, la décision, le contrôle des autorisations et le résultat HTTP mesuré.
 
+### Vérifier le suivi après un veto
+
+1. Si le test précédent demande une restauration, cliquez sur **Restore lab & verify**. Dans **Edit mandate**, cochez **Suspend lab access**, puis cliquez sur **Save mandate**. Lancez **Access after withdrawal**. Pendant l’analyse, rouvrez **Edit mandate**, décochez **Suspend lab access** et enregistrez avant l’exécution. Vérifiez que le contrôleur indique **Action vetoed**.
+2. Si le compte A lit encore les six octets, consultez **Local incident queue**. Laissez Docker tourner sans restaurer le labo. Le contrôleur vérifie de nouveau l’accès à **30 s** et **90 s** après le veto, même si vous fermez l’onglet. Si la lecture réussit toujours et que personne n’a pris le relais, la file reçoit un rappel pour l’astreinte puis une alerte pour le RSSI simulé. Aucun courriel ne part.
+3. Pour tester l’autre parcours, cliquez sur **Take ownership** après le rappel. Cela arrête les relances sans changer les droits du compte. Un refus HTTP 403 avec zéro octet arrête aussi le suivi. En cas de mesure indisponible, l’accès reste à vérifier.
+
+Le rapport local complet conserve l’historique des contrôles. Le résumé **Share my result** conserve la mesure initiale et exclut cet historique.
+
 ### Partager un résultat si vous le souhaitez
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.2.0.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.3.0.
 
 Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets privés.
 
