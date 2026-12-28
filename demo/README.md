@@ -1,4 +1,4 @@
-# SAWM Defense · Linux lab 1.4.1
+# SAWM Defense · Linux lab 1.4.2
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
@@ -12,26 +12,26 @@
 
 ## English
 
-**[Test with your own Basira account — Free](https://basira.sawm.io/defense-lab?lang=en)** · Try the same outage twice and inspect the evidence behind the second decision. Each personal Free account with a verified email gets a **one-time allowance of 10 sponsored SAWM decisions** for this Docker lab. Activation requires at least 1 trial memory credit and 2 h 05 left in the trial, with no paid balance or subscription. The dedicated lab project remains restricted to trial memory credits. Free mode never spends your paid AI balance or switches to paid access. A new code does not reset the allowance.
+**[Security Researcher · 30 days](https://basira.sawm.io/defense-lab?lang=en)** · A US$200 promotional voucher provides 200 Basira memory credits and no cash balance. The trial also includes up to 10 decisions in a rolling 24-hour window. No precontract, email, card or automatic charge to start. One trial per IP address. Existing trials keep their expiry date and usage. After the trial, use the continuation panel to verify your email or select a plan. Provider fees are separate.
 
-### Start Docker
+[Inspect the image and inventories](inspection/README.md) · [Monitor a Linux service](server/README.md) · [Connect a personal model](PERSONAL-MODEL.md)
 
-Use a trusted computer with Linux containers (amd64 or arm64), recent Docker Compose v2 with `--wait` and `start_interval`, an interactive terminal, curl, internet access and local port 8788 free. The dashboard and reports are in English. Export reports from any previous version and run `docker compose down` in its folder. Run this block in an **empty directory**.
+### Start the private lab
+
+Use an empty folder on a trusted host with Linux containers, current Docker Compose, curl, internet access and port 8788 available. Save any old reports and stop the previous lab first. The Run button alone omits the local guard.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
-docker compose exec console python -B access.py
+docker compose exec -T console python -B access.py --quick
 ```
 
-### Choose usage counting and access
+1. Open the private link printed by the terminal. If you lose it, run `docker compose exec -T console python -B access.py --link`.
+2. Select **Open Basira · Security Researcher** and start the trial. Save the agent number and password in a password manager immediately. They are displayed once. Sign in with those credentials if you return. On a shared network the trial may already be taken.
+3. Choose **Allow access and get my code**. The project is isolated. The session lasts two hours. Activation requires at least one memory credit and 2 h 05 of remaining trial time. There is no automatic switch to paid access.
+4. Paste the code into **Temporary lab code** within five minutes. Click **Connect**. A new code replaces the previous session. To end access use **Revoke lab access**. Never share credentials, your private link or full reports publicly.
 
-1. At the first prompt, type `yes` to opt in to counting first and repeat lab use over 30 days, or `private` to skip it. With `yes`, decision and incident storage requests include the shared marker `User-Agent: SAWM-Defense-Lab/1`. Completed free runs, including those from new lab signups, are counted by account separately from manual keys. The Basira API audit counts service keys, which may be shared or replaced. Neither choice submits a report. Standard API logging and the relevant quota or billing apply in both modes.
-2. At the next prompt, **press Enter**. Open the private link printed by the terminal on the same computer. Choose **Test with your own Basira account — Free**. Sign in or create an account and verify your email.
-3. On the [Basira lab page](https://basira.sawm.io/defense-lab?lang=en), choose **Allow access and get my code**. Basira creates a dedicated project if needed and grants isolated read and write access for two hours.
-4. Return to your local dashboard. Paste the single-use code into **Temporary lab code** within five minutes and click **Connect**. A new code replaces the previous session. You can select **Revoke lab access** on the Basira page.
-
-**Prefer the terminal?** At the second prompt, type `code`, get the same single-use code on Basira and paste it at the hidden terminal prompt. The terminal prints the private dashboard link after connection. Keep codes, private links and keys out of chat, screenshots and command lines.
+**Other setup choices** · Replace the last command with `docker compose exec console python -B access.py`. Enter `private` to skip optional counts or `yes` to count code exchanges, decisions, saved results and repeat use for 30 days. Then press Enter for dashboard setup, enter `code` for a hidden prompt, or supply a dedicated metered service space. Website counts require separate consent. Quotas, API logs and necessary storage apply in either mode. Neither option sends a report.
 
 ### Test, then replay with memory
 
@@ -69,7 +69,7 @@ To test the other path, click **Take ownership** after the reminder. This stops 
 
 In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
 
-The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.4.1.
+The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.4.2.
 
 The ten fields cover format version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
 
@@ -81,26 +81,26 @@ Save any reports locally. Run `docker compose down -v` in the same directory. Re
 
 ## Русский
 
-**[Попробовать со своей учётной записью Basira](https://basira.sawm.io/defense-lab?lang=ru)** · Повторите один и тот же сбой и сравните решения. Каждая личная учётная запись Free с подтверждённой почтой **один раз получает 10 бесплатных решений SAWM** для лаборатории Docker. Нужно не менее 1 пробного кредита памяти и 2 ч 05 мин до конца пробного периода, без подписки и платного остатка. Проект лаборатории использует только пробные кредиты памяти. Бесплатный режим не расходует платный баланс ИИ и не переключается на оплату. Новый код не пополняет лимит.
+**[Security Researcher · 30 дней](https://basira.sawm.io/defense-lab?lang=ru)** · Промоваучер на 200 долларов США даёт 200 кредитов памяти Basira без возможности обналичивания. Отдельно доступны до 10 решений за последние 24 часа. Для начала не нужны почта, карта и предварительный договор. Автоматического списания нет. Одно пробное использование на IP-адрес. У действующих аккаунтов сохраняются срок и расход. По окончании подтвердите адрес почты или выберите тариф. Услуги стороннего провайдера оплачиваются отдельно.
+
+[Проверка образа](inspection/README.md) · [Служба Linux](server/README.md) · [Своя модель](PERSONAL-MODEL.md)
 
 ### Запуск лаборатории
 
-Используйте доверенный компьютер, Docker с контейнерами Linux (amd64 или arm64), современный Docker Compose v2, интерактивный терминал, `curl`, интернет и свободный порт 8788. Интерфейс и отчёты на английском. При обновлении сохраните отчёты и выполните `docker compose down` в старой папке. Выполните команды в **пустой папке**.
+Используйте пустую папку, контейнеры Linux, свежий Docker Compose, curl, интернет и свободный порт 8788. Сохраните отчёты и остановите предыдущий запуск. Кнопка Run не запускает защитный компонент.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
-docker compose exec console python -B access.py
+docker compose exec -T console python -B access.py --quick
 ```
 
-### Подключение и выбор статистики
+1. Откройте личную ссылку из терминала. Восстановить её можно командой `docker compose exec -T console python -B access.py --link`.
+2. Выберите **Open Basira · Security Researcher**. Запустите пробный период и сразу сохраните номер агента и пароль для повторного входа. Они выводятся только один раз.
+3. Разрешите доступ к отдельному проекту на два часа. Нужен хотя бы один кредит памяти и не менее 2 ч 05 мин до конца пробного периода.
+4. Вставьте временный код в **Temporary lab code** за пять минут и нажмите **Connect**. Новый код заменяет прежнюю сессию. Доступ можно отозвать в Basira. Сохраните ссылку, отчёты и пароль в тайне.
 
-1. Введите `yes`, чтобы разрешить учёт первого и повторных запусков за 30 дней, или `private`, чтобы отказаться. В режиме `yes` запросы на решение и сохранение инцидента содержат общую метку `User-Agent: SAWM-Defense-Lab/1`. Завершённые бесплатные тесты, в том числе после регистрации со страницы лаборатории, учитываются по аккаунтам отдельно от сервисных ключей. Ключ можно заменить или использовать совместно. Обычные журналы API и лимиты или оплата выбранного режима сохраняются. Отчёт автоматически не отправляется.
-2. На второй запрос **нажмите Enter**. Откройте личную ссылку из терминала на том же компьютере и выберите **Test with your own Basira account — Free**. Войдите или зарегистрируйтесь и подтвердите почту.
-3. На [странице Basira](https://basira.sawm.io/defense-lab?lang=ru) выберите **Разрешить доступ и получить код**. При необходимости Basira создаст отдельный проект. Лаборатория получит право чтения и записи в нём на два часа.
-4. В течение пяти минут введите одноразовый код в поле **Temporary lab code** на локальной панели и нажмите **Connect**. Новый код заменяет прежнюю сессию. Доступ можно отозвать кнопкой **Отозвать доступ лаборатории** на странице Basira.
-
-**Через терминал** на второй запрос можно ввести `code`. Получите код на странице Basira и введите его в скрытом поле терминала. После подключения появится личная ссылка. Храните код, ссылку и ключ в секрете.
+Для других режимов замените последнюю команду на `docker compose exec console python -B access.py`. Выберите `private` без статистики или `yes` для учёта обмена кодов, решений, сохранений и повторных тестов в течение 30 дней. Далее нажмите Enter, введите `code` для скрытого ввода либо укажите платное пространство. Счётчики сайта требуют отдельного согласия. Квоты, технические журналы и необходимое хранение сохраняются. Отчёт автоматически не отправляется.
 
 ### Первый запуск и повтор с памятью Basira
 
@@ -138,7 +138,7 @@ docker compose exec console python -B access.py
 
 В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
 
-Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.4.1.
+Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.4.2.
 
 Десять полей содержат версию формата, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
 
@@ -150,26 +150,26 @@ docker compose exec console python -B access.py
 
 ## 简体中文
 
-**[用自己的 Basira 账号免费测试](https://basira.sawm.io/defense-lab?lang=zh)** · 重复同一故障，比较两次决策。每个完成邮箱验证的个人 Free 账号**仅限一次领取 10 次 SAWM 免费决策**，仅可用于此 Docker 实验。激活时需至少有 1 个试用记忆积分，剩余试用时间不少于 2 小时 5 分钟，且无付费余额或订阅。实验室专用项目仅使用试用记忆积分。免费模式不会扣除付费 AI 余额，也不会自动切换为付费模式。重新获取代码不会重置额度。
+**[Security Researcher · 免费试用 30 天](https://basira.sawm.io/defense-lab?lang=zh)** · 200 美元促销券提供 200 个 Basira 记忆积分，不可提现。另有每滚动 24 小时最多 10 次决策。开始无需邮箱、银行卡或预签合同，不会自动扣款。每个 IP 地址限一次试用。已有试用保留原到期日及用量。到期后请验证邮箱或选择套餐。第三方模型服务可能另行收费。
 
-### 运行实验
+[检查镜像和组件清单](inspection/README.md) · [监控 Linux 服务](server/README.md) · [自带模型](PERSONAL-MODEL.md)
 
-请使用可信电脑，准备好 Docker、Linux 容器（amd64 或 arm64）、近期版本的 Docker Compose v2、交互式终端、`curl` 和网络连接，确保本机 8788 端口空闲。界面和报告使用英语。升级前请先导出报告，在旧目录运行 `docker compose down`。在**空目录**内运行以下命令。
+### 启动私密实验室
+
+在空目录中操作。请准备 Linux 容器、新版 Docker Compose、curl、互联网连接和空闲的 8788 端口。先保存旧报告并停止旧版实验室。单击 Run 无法同时启动本地防护组件。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/1492542628b78292171c101e72e15bbe83cd4328/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
-docker compose exec console python -B access.py
+docker compose exec -T console python -B access.py --quick
 ```
 
-### 选择统计方式并连接实验室
+1. 打开终端显示的私密链接。可用 `docker compose exec -T console python -B access.py --link` 找回链接。
+2. 点击 **Open Basira · Security Researcher**，开始试用。请立即保存智能体编号和密码，以便重新登录。它们只显示一次。
+3. 为独立项目授权两小时。激活时需至少 1 个记忆积分和 2 小时 05 分钟的剩余试用期。
+4. 在五分钟内将一次性代码填入 **Temporary lab code**，点击 **Connect**。新代码替换现有会话。可在 Basira 撤销授权。请勿公开凭据、私密链接或完整报告。
 
-1. 在终端输入 `yes`，允许统计近 30 天内的首次和重复使用情况，或输入 `private` 跳过统计。选择 `yes` 时，决策和保存事件的请求会带上统一标记 `User-Agent: SAWM-Defense-Lab/1`。免费模式按账号统计已完成的测试，包括通过实验室页面注册后完成的测试。手动配置的密钥单独统计，密钥可能被更换或多人共用。两种选择均保留常规 API 日志，并按接入方式执行额度限制或计费。均不会自动发送报告。
-2. 第二次提示时**直接按 Enter**。在同一台电脑打开终端显示的私密链接，点击 **Test with your own Basira account — Free**。登录或注册账号并验证邮箱。
-3. 在 [Basira 页面](https://basira.sawm.io/defense-lab?lang=zh)点击**授权并获取代码**。Basira 会按需创建独立项目，并授予实验室在该项目内为期两小时的读写权限。
-4. 五分钟内，将一次性代码粘贴到本地面板的 **Temporary lab code** 输入框，点击 **Connect**。新代码会替换原会话。需要结束授权时，在 Basira 页面点击**撤销实验室访问权限**。
-
-**也可使用终端连接。** 第二次提示时输入 `code`，在 Basira 页面获取一次性代码，粘贴到终端的隐藏输入框。连接后终端会显示私密链接。请妥善保管代码、链接和密钥。
+如需其他设置，将最后一条命令替换为 `docker compose exec console python -B access.py`。输入 `private` 跳过可选统计，或输入 `yes` 允许在 30 天内统计代码兑换、决策、保存和重复测试。接着按回车通过面板连接，输入 `code` 进行隐藏输入，或指定按量计费的服务空间。网站统计单独征求同意。配额、技术日志及必要存储仍然有效。不会自动发送报告。
 
 ### 首次测试和带记忆的重复测试
 
@@ -207,7 +207,7 @@ docker compose exec console python -B access.py
 
 在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
 
-`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.4.1。
+`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.4.2。
 
 十个字段分别记录格式版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
 

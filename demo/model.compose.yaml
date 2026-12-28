@@ -1,0 +1,12 @@
+# Optional Docker lab overlay. Provider and model names are public settings.
+# The path points to a file outside the project. Its contents stay out of Compose.
+services:
+  console:
+    environment:
+      SAWM_MODEL_PROVIDER: "${SAWM_MODEL_PROVIDER:?Set the public provider name}"
+      SAWM_MODEL_NAME: "${SAWM_MODEL_NAME:?Set the public model name}"
+    secrets:
+      - llm_api_key
+secrets:
+  llm_api_key:
+    file: "${SAWM_MODEL_KEY_PATH:?Set the absolute path to the provider key file}"

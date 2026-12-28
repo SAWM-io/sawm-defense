@@ -1,6 +1,6 @@
 # Would you close this incident?
 
-**SAWM Defense · Docker lab 1.4.1** · [Setup in English, French, Russian or Chinese](https://github.com/SAWM-io/sawm-defense/tree/main/demo) · [Results and discussion](https://github.com/SAWM-io/sawm-defense/issues/1)
+**SAWM Defense · Docker lab 1.4.2** · [Setup in English, French, Russian or Chinese](https://github.com/SAWM-io/sawm-defense/tree/main/demo) · [Results and discussion](https://github.com/SAWM-io/sawm-defense/issues/1)
 
 Start with [the recording at 00:36](https://www.youtube.com/watch?v=nKS1AP9Ugcs&t=36s). The operator withdraws permission to suspend an account. The controller blocks the proposed suspension. The client can still read six bytes of a fictional record.
 
@@ -10,7 +10,7 @@ If you were on call, what would you put on the first line of the alert? You can 
 
 Use only the built-in simulations on the disposable Linux service. Keep real files, credentials from other systems, live malware and external targets out of the exercise. The lab covers this service only.
 
-Follow the [Docker quickstart](https://github.com/SAWM-io/sawm-defense/blob/main/demo/README.md#english). Each verified account can use a [one-time allowance of 10 sponsored decisions](https://basira.sawm.io/defense-lab?lang=en) with available trial memory credits. Free mode keeps the written mandate fixed and leaves your paid AI balance untouched. You choose the delegated actions. For metered use, enter your own test space, entity and service key at the terminal prompts.
+Follow the [Docker quickstart](https://github.com/SAWM-io/sawm-defense/blob/main/demo/README.md#english). [Security Researcher](https://basira.sawm.io/defense-lab?lang=en) includes up to 10 decisions per rolling 24 hours within the 30-day trial. You control the delegated actions.
 
 Choose `yes` for voluntary usage counts over 30 days or `private` to skip them. Ordinary API logs and the selected quota or billing still apply. Neither choice submits a report.
 
@@ -61,6 +61,6 @@ To share a summary privately, open **Reports → Share my result** and review th
 Two questions from reviewers are worth separating.
 
 1. Can the operator see which permissions the agent saw and which the controller checked? In a local full JSON report, inspect `mandate_revision` and any `mandate_updates`. If you cannot establish both versions at the relevant times, record that gap.
-2. With the observations and permissions fixed, does changing only the previous stored outcome change the next proposal? A controlled comparison would need repeated runs and a way to vary just that outcome. Version 1.4.1 has no switch for that experiment. The phases above cannot settle it.
+2. With the observations and permissions fixed, does changing only the previous stored outcome change the next proposal? A controlled comparison would need repeated runs and a way to vary just that outcome. Version 1.4.2 has no switch for that experiment. The phases above cannot settle it.
 
 Please suggest one change and the measurement you would repeat to decide whether it helped.

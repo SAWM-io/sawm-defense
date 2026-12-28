@@ -1,0 +1,27 @@
+name: sawm-user-service
+services:
+  watch:
+    image: "hajjar/basira-defense-agent@sha256:99a79ebfc55a660f4f6e9a9a7fe3de968b23eae5d40671bf116a621d15dc05c5"
+    user: "${SAWM_SERVICE_UID:?Export your non-root user ID}:${SAWM_SERVICE_GID:?Export your group ID}"
+    command: ["python", "-Bu", "service_watch.py"]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.75
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=8m,mode=1777
+    volumes:
+      - type: bind
+        source: "${SAWM_MONITOR_DIR:?Export an absolute private directory}/run"
+        target: /run/service
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${SAWM_MONITOR_DIR:?Export an absolute private directory}/reports"
+        target: /reports
+        bind:
+          create_host_path: false

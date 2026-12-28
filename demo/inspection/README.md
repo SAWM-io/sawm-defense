@@ -1,0 +1,46 @@
+# Review the 1.4.2 image before starting a service
+
+The [pinned image reference](image.txt) identifies a Linux image index for amd64 and arm64. The lab [Compose file](../compose.yaml) and the [optional user service profile](../server/compose.server.yaml) use that same digest. The image contains the connector and local controller. SAWM inference and Basira storage run behind the API. No project key is supplied in the image.
+
+## Compare the files without running the image
+
+Start in this folder with Docker available. These commands create an inert container and copy the application into a fresh private directory. They never start the container or invoke code from the image. Keep the directory for your inspection. Review and remove it when finished.
+
+```sh
+set -eu
+umask 077
+image=$(cat image.txt)
+docker pull "$image"
+docker image inspect --format 'user={{.Config.User}} command={{json .Config.Cmd}}' "$image"
+audit=$(mktemp -d)
+container=$(docker create --network none "$image")
+docker cp "$container:/app/." "$audit/"
+docker rm -v "$container"
+cp app.sha256 "$audit/"
+(cd "$audit" && shasum -a 256 -c app.sha256)
+printf 'Inspect files in %s\n' "$audit"
+```
+
+On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpected files as well. A match establishes agreement with this list. It does not certify the image or rule out defects. Check the [Dockerfile](Dockerfile), the pinned base and the platform inventories generated with Syft 1.51.0 in CycloneDX JSON. The local build name in the inventory was `basira-defense-reviewed:1.4.2`.
+
+- [Linux amd64 inventory](bom-amd64.json)
+- [Linux arm64 inventory](bom-arm64.json)
+- [SHA-256 of every application file](app.sha256)
+
+## Permissions and network traffic
+
+| Component | Boundary |
+|---|---|
+| Guard in the lab | Runs as 10001, read-only root, no Linux capabilities, no external network. Owns the synthetic service and the local command socket. |
+| Console in the lab | Runs as 10001, read-only root, all capabilities dropped. It publishes only 127.0.0.1 port 8788 and talks to the guard over a read-only volume mount. It needs outbound HTTPS. Credentials for the session are held on temporary storage. |
+| Optional server profile | Separate Compose command. Monitors one explicitly named systemd user unit and one approved file. The host helper receives no shell instructions. The guard checks local permission again before a start. [Limits and deployment](../server/README.md). |
+| Inference | SAWM receives structured evidence, the human mandate and the verified history. An explicitly configured [personal provider](../PERSONAL-MODEL.md) receives its own key and model input instead. The provider may bill you directly. |
+| Memory | The Free relay at basira.sawm.io processes code exchange, structured evidence and results. A service key uses basira-api.sawm.io. The application stores incident summaries in the selected Basira space. Removing a lab does not remove its remote records. |
+| Optional measurement | Quick setup is private. The interactive yes option identifies exchange, decisions and saves. The web checkbox independently counts visits and enrollment outcomes. Aggregate checkpoints store the hour, checkpoint name and total for 30 days. Repeat-use measurement uses pseudonymous account or service identifiers. Quota enforcement and normal API logs remain active. |
+| Sharing | The ten-field preview stays local until you click Send to SAWM. The server monitor never submits reports automatically. |
+
+Neither Compose profile requests the Docker control socket, privileged mode or the host PID or network namespace. The lab and server profiles have different scopes. Start with a synthetic case, then use a service you control in a staging environment.
+
+## Checks you can repeat
+
+Start the [lab](../README.md#english) and inspect the local link printed in your terminal. Never paste that link into a report. A simple Run from Docker Desktop omits the guard. If the private link is lost, run `docker compose exec -T console python -B access.py --link` in the Compose folder. Review the [veto exercise](../BLUE-TEAM.md) and compare the agent’s proposal, the guard’s decision and the measured outcome separately.
