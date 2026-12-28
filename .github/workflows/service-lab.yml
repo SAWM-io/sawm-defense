@@ -1,0 +1,29 @@
+name: Verify the Docker monitor on Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/server/**'
+      - '.github/workflows/service-lab.yml'
+permissions:
+  contents: read
+jobs:
+  user-service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the user service, one-use permission and integrity checks
+        working-directory: demo/server
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          if ! systemctl --user show-environment >/dev/null 2>&1; then
+            sudo systemctl start "user@$(id -u).service"
+          fi
+          systemctl --user show-environment >/dev/null
+          bash verify-hosted-runner.sh

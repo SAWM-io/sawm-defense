@@ -92,3 +92,7 @@ Read the private `reports` directory. The monitor polls every 15 seconds by defa
 - `anchor.json` and `budget.json` are local working records. Keep them private. A missing or unverifiable saved reference can prevent further model decisions. Investigate service access and memory rights before retrying.
 
 Use Ctrl+C in both terminals to stop. Withdraw outstanding grants. A service already started stays under systemd control. Reports and Cloud records remain until managed separately. Revoke dedicated service keys after use.
+
+## Reproduce the host check
+
+[Linux verification on GitHub Actions](https://github.com/SAWM-io/sawm-defense/actions/workflows/service-lab.yml) runs the pinned image against a disposable user service on an Ubuntu runner. It checks the local socket, the operator hold, one authorised start, loopback HTTP health and refusal to start after a file changes. These checks supply a fixed request to exercise the guard. They do not use a model, a customer server, an API credential or a Basira account. The test script is for a disposable hosted runner only.

@@ -53,7 +53,8 @@ def file_digest(path):
 def control(unit, verb):
     if not re.fullmatch(UNIT, unit) or verb not in ("show", "start"):
         raise ValueError
-    extra = ["--property=" + PROPS] if verb == "show" else ["--job-mode=fail"]
+    # Keep empty fields such as DropInPaths so a missing property still fails closed.
+    extra = ["--all", "--property=" + PROPS] if verb == "show" else ["--job-mode=fail"]
     response = subprocess.run([CTL, "--user", "--no-ask-password", "--no-pager", *extra,
                                verb, "--", unit],
                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
