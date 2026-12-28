@@ -1,0 +1,10 @@
+services:
+  watch:
+    environment:
+      SAWM_MODEL_PROVIDER: "${SAWM_MODEL_PROVIDER:?Select a supported provider}"
+      SAWM_MODEL_NAME: "${SAWM_MODEL_NAME:?Set the exact model name}"
+    secrets:
+      - llm_api_key
+secrets:
+  llm_api_key:
+    file: "${SAWM_MODEL_KEY_PATH:?Set the absolute path to the model key file}"

@@ -1,1 +1,1 @@
-hajjar/basira-defense-agent@sha256:99a79ebfc55a660f4f6e9a9a7fe3de968b23eae5d40671bf116a621d15dc05c5
+hajjar/basira-defense-agent@sha256:4085d04b902dfb5a3d41cf16e35d80dd40a5f12f36ab22c349e9e8f92df60c68

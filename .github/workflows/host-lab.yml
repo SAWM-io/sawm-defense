@@ -1,0 +1,21 @@
+name: Verify the Linux host collector with Docker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/host/**'
+      - '.github/workflows/host-lab.yml'
+permissions:
+  contents: read
+jobs:
+  host-collector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check host visibility and the Docker summary with disposable loopback sockets
+        working-directory: demo/host
+        run: bash verify-hosted-runner.sh

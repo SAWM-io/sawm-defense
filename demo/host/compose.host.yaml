@@ -1,0 +1,27 @@
+name: sawm-host-review
+services:
+  watch:
+    image: "hajjar/basira-defense-agent@sha256:4085d04b902dfb5a3d41cf16e35d80dd40a5f12f36ab22c349e9e8f92df60c68"
+    user: "${SAWM_HOST_UID:?Set the local non-root UID}:${SAWM_HOST_GID:?Set the local group ID}"
+    command: ["python", "-Bu", "host_watch.py"]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 24
+    mem_limit: 128m
+    cpus: 0.75
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=8m,mode=1777
+    volumes:
+      - type: bind
+        source: "${SAWM_HOST_DIR:?Set the absolute host monitor directory}/signals"
+        target: /signals
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${SAWM_HOST_DIR:?Set the absolute host monitor directory}/reports"
+        target: /reports
+        bind:
+          create_host_path: false

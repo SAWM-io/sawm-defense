@@ -1,4 +1,4 @@
-# SAWM Defense · Linux lab 1.4.2
+# SAWM Defense · Linux lab 1.5.0
 
 [English](#english) · [Русский](#русский) · [简体中文](#简体中文) · [Français](../README.md#démo-docker-linux)
 
@@ -16,12 +16,16 @@
 
 [Inspect the image and inventories](inspection/README.md) · [Monitor a Linux service](server/README.md) · [Connect a personal model](PERSONAL-MODEL.md)
 
+[**Monitor the Linux host**](host/README.md) · Review visible processes, TCP listeners, UDP bindings, CPU, GPU and kernel signals. Keep raw host details local. The separate service profile controls one authorised restart.
+
+[**Liquid Memory and verified flashbacks**](FLASHBACK.md) · Run the same case three times. Compare earlier incidents and citations in Reports. Select **Verify historical flashback** to request two historical projections around a saved record. This uses additional memory calls.
+
 ### Start the private lab
 
 Use an empty folder on a trusted host with Linux containers, current Docker Compose, curl, internet access and port 8788 available. Save any old reports and stop the previous lab first. The Run button alone omits the local guard.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b4b9c0178c7047cd018316278f5824aa1a2e9578/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec -T console python -B access.py --quick
 ```
@@ -69,7 +73,7 @@ To test the other path, click **Take ownership** after the reminder. This stops 
 
 In **Reports**, select a run, click **Share my result** and review the exact JSON. **Save JSON** downloads that summary locally. Only **Send to SAWM** sends it. Keep the receipt to confirm delivery. If delivery is uncertain, retry from the same preview.
 
-The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.4.2.
+The `version` field stays at `1.1.0` because it describes the shared JSON format. The Docker image is 1.5.0.
 
 The ten fields cover format version, scenario, decision, guard outcome, memory use, whether the incident was saved, service availability, HTTP status, response size and recovery. No API key, account or case ID, mandate, free text, logs, file hashes or client data are included. Keep full incident reports private.
 
@@ -85,12 +89,16 @@ Save any reports locally. Run `docker compose down -v` in the same directory. Re
 
 [Проверка образа](inspection/README.md) · [Служба Linux](server/README.md) · [Своя модель](PERSONAL-MODEL.md)
 
+[**Мониторинг сервера Linux**](host/README.md) · Видимые процессы, порты TCP и UDP, загрузка CPU и GPU, состояние ядра. Подробные данные остаются на сервере.
+
+[**Память Basira и проверка истории**](FLASHBACK.md) · Повторите один сценарий три раза. В Reports → Liquid Memory сравните инциденты и посмотрите, на какой из них сослался агент. Кнопка Verify historical flashback выполняет дополнительные запросы к памяти до и после записи.
+
 ### Запуск лаборатории
 
 Используйте пустую папку, контейнеры Linux, свежий Docker Compose, curl, интернет и свободный порт 8788. Сохраните отчёты и остановите предыдущий запуск. Кнопка Run не запускает защитный компонент.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b4b9c0178c7047cd018316278f5824aa1a2e9578/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec -T console python -B access.py --quick
 ```
@@ -138,7 +146,7 @@ docker compose exec -T console python -B access.py --quick
 
 В **Reports** выберите тест и нажмите **Share my result**. Проверьте JSON перед отправкой. **Save JSON** сохраняет сводку на вашем устройстве. Только **Send to SAWM** отправляет её команде. Сохраните номер квитанции. Если подтверждение не пришло, повторите отправку из того же окна.
 
-Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.4.2.
+Поле `version` сохраняет значение `1.1.0`, поскольку обозначает версию формата JSON. Здесь используется образ Docker версии 1.5.0.
 
 Десять полей содержат версию формата, сценарий, решение, результат проверки полномочий, использование памяти, статус сохранения инцидента, доступность сервиса, код HTTP, размер ответа и результат восстановления. В сводке нет ключей, идентификаторов, инструкций, произвольного текста, журналов, хешей файлов или данных клиентов. Не публикуйте полный отчёт.
 
@@ -154,12 +162,16 @@ docker compose exec -T console python -B access.py --quick
 
 [检查镜像和组件清单](inspection/README.md) · [监控 Linux 服务](server/README.md) · [自带模型](PERSONAL-MODEL.md)
 
+[**监控 Linux 主机**](host/README.md) · 查看可见进程、TCP 监听端口、UDP 绑定、CPU 和 GPU 使用情况以及内核状态。原始清单保留在本机。
+
+[**回溯 Basira 记忆**](FLASHBACK.md) · 在同一会话中运行三次相同的场景。打开 Reports → Liquid Memory，比较历史事件和模型引用的记录。点击 Verify historical flashback，查询写入前后的历史状态。此操作会额外调用记忆 API。
+
 ### 启动私密实验室
 
 在空目录中操作。请准备 Linux 容器、新版 Docker Compose、curl、互联网连接和空闲的 8788 端口。先保存旧报告并停止旧版实验室。单击 Run 无法同时启动本地防护组件。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b4b9c0178c7047cd018316278f5824aa1a2e9578/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec -T console python -B access.py --quick
 ```
@@ -207,7 +219,7 @@ docker compose exec -T console python -B access.py --quick
 
 在 **Reports** 中选择一次测试，点击 **Share my result**，核对准备发送的完整 JSON。**Save JSON** 会将这份摘要保存到本机。只有点击 **Send to SAWM** 才会发送给团队。请保留回执。若未收到确认，请在同一预览窗口重试。
 
-`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.4.2。
+`version` 字段表示分享时使用的 JSON 格式版本，因此仍为 `1.1.0`。Docker 镜像版本为 1.5.0。
 
 十个字段分别记录格式版本、场景、智能体决策、权限检查结果、记忆使用情况、事件是否保存、服务是否在线、HTTP 状态码、响应大小和恢复结果。摘要不包含密钥、身份或事件标识符、指令、自由文本、日志、文件哈希或客户数据。请勿公开完整事件报告。
 

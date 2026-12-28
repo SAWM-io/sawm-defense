@@ -1,6 +1,6 @@
-# SAWM Defense 1.4.2 · Monitor one Linux user service
+# SAWM Defense 1.5.0 · Monitor one Linux user service
 
-This optional profile monitors a service you own. Start with a staging unit and local monitoring. For the disposable lab, use the [Docker quick start](../README.md). For wider host telemetry and the Linux SOC client, see the [native CLI](../../docs/CLI.md).
+For process, network, CPU, GPU and kernel visibility across a Linux host, use [the host monitor](../host/README.md). This separate profile monitors a service you own. Start with a staging unit and local monitoring. For the disposable lab, use the [Docker quick start](../README.md). For wider host telemetry and the Linux SOC client, see the [native CLI](../../docs/CLI.md).
 
 The host companion reads a single systemd user unit and checks two operator-approved SHA-256 digests, the active state, main process, and CPU and memory accounting when available. It can check one loopback health endpoint. Docker receives categorical observations through a private Unix socket. It has no host PID namespace, systemd bus, Docker socket or privileged capabilities.
 

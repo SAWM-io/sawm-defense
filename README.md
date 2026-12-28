@@ -18,7 +18,7 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.4.2 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.5.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Configuration Compose](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
@@ -26,12 +26,24 @@ Testez la défense d’un service Linux isolé avec des données fictives. SAWM 
 
 [Inspecter l’image et les composants](demo/inspection/README.md) · [Surveiller un service Linux](demo/server/README.md) · [Brancher son modèle](demo/PERSONAL-MODEL.md)
 
+### Surveiller le serveur Linux
+
+Le [profil hôte](demo/host/README.md) mesure les processus visibles, les écoutes TCP et points locaux UDP en IPv4 et IPv6, la charge CPU, les métriques GPU accessibles, la version du noyau, les modules et les réglages de sécurité lisibles. Depuis un clone vérifié, lancez `cd demo/host` puis `sh start.sh` sans privilèges root. Un tableau de bord privé et un journal de changements restent sur la machine. Docker reçoit huit catégories de signaux pour le modèle. La collecte par intervalles peut manquer des événements brefs. Les limites de visibilité sont indiquées.
+
+L’agent peut observer ou demander une intervention. Le [contrôleur de service](demo/server/README.md) reste disponible séparément pour déléguer un redémarrage précis avec droit de veto. Aucune autorisation générale sur les processus ou le pare-feu.
+
+### Remonter les souvenirs de l’agent
+
+Dans le laboratoire, lancez trois fois **Unplanned outage** dans la même session. Dans **Reports → Liquid Memory**, comparez les cas antérieurs et la référence citée par le modèle. **Verify historical flashback** interroge Basira à deux instants séparés de deux millisecondes, de part et d’autre de l’enregistrement. La vérification utilise des lectures mémoire supplémentaires. [Consulter les preuves et reproduire le test](demo/FLASHBACK.md).
+
+[![Vérification temporelle dans la mémoire Basira](demo/flashback.png)](demo/FLASHBACK.md)
+
 ### Lancer la démo privée
 
 Dans un dossier vide, utilisez un ordinateur de confiance avec des conteneurs Linux, Docker Compose récent, curl, Internet et le port 8788 libre. Exportez vos anciens rapports et arrêtez la démo précédente. Le bouton Run seul ne lance pas la garde locale.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b9a7742f83f2c92d8c6c506e99b34d3b9b1161dc/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/b4b9c0178c7047cd018316278f5824aa1a2e9578/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec -T console python -B access.py --quick
 ```
@@ -79,7 +91,7 @@ Le rapport local complet conserve l’historique des contrôles. Le résumé **S
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.4.2.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.5.0.
 
 Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets, le code et le lien privé pour vous.
 

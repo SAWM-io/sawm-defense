@@ -1,6 +1,6 @@
 # Connect a personal language model to Basira memory
 
-The 1.4.2 Docker lab can send the decision request directly from the console to a provider you choose. Basira still stores results and verifies the evidence recalled for the next incident. The local guard checks every proposed action against your mandate and the current service state.
+The 1.5.0 Docker lab can send the decision request directly from the console to a provider you choose. Basira still stores results and verifies the evidence recalled for the next incident. The local guard checks every proposed action against your mandate and the current service state.
 
 **Your provider may charge for each request, including requests made with a free Security Researcher session.** Check its pricing, data policy and budget controls before enabling this option. You can try the usual SAWM model by following the [standard lab instructions](README.md) with the base Compose file alone.
 
@@ -83,3 +83,6 @@ The local key file remains available for reuse. To rotate it, stop the console, 
 ## Linux service monitoring
 
 The overlay above configures only the Docker lab console. For the separate Linux service monitor, use a Basira service key when choosing a personal model. Supply the same two public model settings and mount the single provider key file read-only at `/run/secrets/llm_api_key` in the monitor client. Keep it out of the host guard. The monitor sends the selected service's status signals and earlier outcomes to the selected provider.
+
+
+For the Linux host reviewer, use the [host profile and matching override](host/README.md). The host reviewer accepts a Free lab code or a service key. The separate systemd user service recovery profile requires a Basira service key to use a personal model.
