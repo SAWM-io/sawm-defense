@@ -1,7 +1,7 @@
 name: sawm-defense-quick
 
 x-restricted: &restricted
-  image: hajjar/basira-defense-agent@sha256:8a547081a2aeded11efaa1b3a29159c903f09c8974a94332556abe4a70469ed0
+  image: hajjar/basira-defense-agent@sha256:0096d98743015203410f4b1a6502f4f3b41a86f2696954a824cb3c8fffdf9989
   read_only: true
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777

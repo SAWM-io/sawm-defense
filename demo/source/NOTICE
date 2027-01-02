@@ -1,0 +1,15 @@
+Basira Defense Agent · Linux evaluation lab
+The SAWM mark in web/mark.svg identifies the source of the lab. No trademark grant is implied.
+
+vendor/platforms.py is the SAWM Defense collector module.
+https://github.com/SAWM-io/sawm-defense/blob/8f8983e90ac09fff37f4a8989ac30515119d5652/sawm_defense/platforms.py
+See vendor/LICENSE-sawm-defense and vendor/NOTICE-sawm-defense. The upstream notice
+also describes files from the original project that are outside this kit.
+No private Basira, SAWM, TSST or ODVL engine code, keys or subscription is included.
+
+Offline visual assets come from the Basira site. The silver flower and SAWM
+wordmark identify the service. They are not offered as standalone artwork.
+The following typefaces are bundled under the SIL Open Font License 1.1.
+Archivo, Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo).
+JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono).
+See web/fonts/archivo-OFL.txt and web/fonts/jetbrainsmono-OFL.txt.

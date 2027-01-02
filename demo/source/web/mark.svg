@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <title>SAWM</title>
+  <!-- Small-size company mark, using the petal geometry of sawm-star.svg. -->
+  <rect width="144" height="144" rx="28" fill="#080808"/>
+  <g transform="translate(12 12)">
+    <path d="M60 1 L119 60 L60 119 L1 60Z" fill="none" stroke="#c6c6c6" stroke-width="3"/>
+    <g fill="#eeeeee">
+      <path d="M60 5 Q78 30 60 60 Q42 30 60 5Z"/>
+      <path d="M115 60 Q90 78 60 60 Q90 42 115 60Z"/>
+      <path d="M60 115 Q42 90 60 60 Q78 90 60 115Z"/>
+      <path d="M5 60 Q30 42 60 60 Q30 78 5 60Z"/>
+      <ellipse cx="60" cy="28" rx="8" ry="24" transform="rotate(45 60 60)"/>
+      <ellipse cx="60" cy="28" rx="8" ry="24" transform="rotate(135 60 60)"/>
+      <ellipse cx="60" cy="28" rx="8" ry="24" transform="rotate(225 60 60)"/>
+      <ellipse cx="60" cy="28" rx="8" ry="24" transform="rotate(315 60 60)"/>
+    </g>
+    <circle cx="60" cy="60" r="16" fill="#080808"/>
+    <circle cx="60" cy="60" r="6" fill="#eeeeee"/>
+  </g>
+</svg>

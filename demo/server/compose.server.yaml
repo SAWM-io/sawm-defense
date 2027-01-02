@@ -1,7 +1,7 @@
 name: sawm-user-service
 services:
   watch:
-    image: "hajjar/basira-defense-agent@sha256:8a547081a2aeded11efaa1b3a29159c903f09c8974a94332556abe4a70469ed0"
+    image: "hajjar/basira-defense-agent@sha256:0096d98743015203410f4b1a6502f4f3b41a86f2696954a824cb3c8fffdf9989"
     user: "${SAWM_SERVICE_UID:?Export your non-root user ID}:${SAWM_SERVICE_GID:?Export your group ID}"
     command: ["python", "-Bu", "service_watch.py"]
     read_only: true

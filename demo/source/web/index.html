@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Basira · Linux defense agent</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header class="bar" id="top">
+  <button class="wordmark" data-jump="top" aria-label="SAWM · Back to top">SAWM</button>
+  <nav aria-label="Console">
+    <button class="link" data-jump="top" aria-current="location">Overview</button>
+    <button class="link" data-jump="exercises">Defense tests</button>
+    <button class="link" data-jump="reports">Reports<span id="count"></span></button>
+    <button class="link" id="scope">Scope &amp; data</button>
+  </nav>
+</header>
+<main>
+  <p id="error" class="wrap" role="alert" hidden></p>
+  <section id="free-login" class="hero" aria-labelledby="free-heading" hidden>
+    <div class="wrap">
+      <div class="copy">
+        <div class="brand">Basira · Linux defense lab</div>
+        <h1 id="free-heading">Connect your lab</h1>
+        <p><span id="intro">Try Security Researcher for 30 days. Get 200 memory credits and up to 10 decisions per rolling 24 hours. No email, card or precontract required.</span></p>
+        <div id="setup-terminal" hidden>
+          <p id="setup-hint">Start both services in the folder containing compose.yaml and run this private setup command.</p>
+          <code id="setup-command">docker compose up --wait &amp;&amp; docker compose exec -T console python -B access.py --quick</code>
+          <button type="button" class="link" id="copy-start">Copy command</button>
+          <p id="terminal-note">Open the private link printed in your terminal. Keep it on this computer.</p>
+          <div id="desktop-reopen" hidden>
+            <label class="text-label" for="desktop-link">Private link from Docker Desktop → Logs</label>
+            <div class="row">
+              <input id="desktop-link" type="password" maxlength="96" autocomplete="off" spellcheck="false" placeholder="Paste the latest local link">
+              <button id="desktop-open" type="button" class="primary">Open lab</button>
+            </div>
+            <p id="desktop-error" role="alert" hidden></p>
+          </div>
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/SAWM-io/sawm-defense/tree/main/demo">Get the Compose file &amp; review permissions ↗</a>
+        </div>
+        <p id="desktop-notice" hidden>Desktop lab · The guard and console share one container. Only the sample service is tested. For separate containers and a local-only port, use Compose.</p>
+        <label id="milestones" class="counts" hidden>
+          <input id="metrics-opt-in" type="checkbox" autocomplete="off">
+          <span>Optional · Send anonymous startup and test milestones to Basira from this tab. Only version, launch mode and step, including errors. No account ID or report.</span>
+        </label>
+        <div id="pairing" hidden>
+          <label class="counts"><input id="usage" type="checkbox" autocomplete="off">
+            <span>Optional · Count connections, decisions, saved cases and repeat use for 30 days. Basira asks separately about website statistics. Reports stay private.</span>
+          </label>
+          <button type="button" class="primary" id="pair">Start protecting <span aria-hidden="true">↗</span></button>
+          <p id="pair-status" role="status">Approve access on Basira and save your credentials once. This tab will connect automatically for two hours.</p>
+          <p class="fineprint">One trial per IP address. This lab protects a disposable Linux service. You decide when to run a test.</p>
+          <button class="link" id="manual" type="button" aria-expanded="false" aria-controls="manual-panel">Connect with a temporary code</button>
+        </div>
+        <div id="manual-panel">
+        <a id="open-basira" class="primary" hidden href="https://basira.sawm.io/defense-lab?lang=en" target="_blank" rel="noopener noreferrer">Open Basira · Security Researcher <span aria-hidden="true">↗</span></a>
+        <div id="connect-panel" hidden>
+          <p>Save your agent number and password when they appear. Return here with the single-use lab code, not your password.</p>
+          <p id="provider-disclosure" hidden></p>
+          <label class="text-label" for="lab-code">Temporary lab code</label>
+          <div class="row">
+            <input id="lab-code" type="password" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="code-note connect-status" placeholder="5 groups of 4 characters">
+            <button type="button" class="primary" id="connect" disabled>Connect</button>
+          </div>
+        </div>
+        </div>
+        <p id="connect-status" role="status" hidden></p>
+        <p id="code-note" hidden></p>
+        <details id="key-guide"><summary>Prefer your own service key?</summary>
+          <p>Start a new session and enter your demo space ID instead of pressing Enter. Use the hidden terminal prompt for your key. Service key usage is metered.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="monitor" data-tone="muted" aria-label="Linux sandbox status">
+    <div class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <div class="brand">Basira · Defense agent</div>
+          <h1>Linux service defense</h1>
+          <div class="live" aria-live="polite">
+            <h2><i></i><span id="status">Connecting</span></h2>
+            <p id="stage">Waiting for the local guard.</p>
+          </div>
+          <div class="commands">
+            <button id="edit-mandate" class="primary" disabled>Edit mandate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+            <button id="hashes" class="secondary" disabled>Configuration hashes</button>
+            <button id="latest" class="link" hidden></button>
+          </div>
+          <p id="permissions">Waiting for permissions.</p>
+          <p id="model-label" hidden></p>
+        <p id="allowance" role="status" hidden></p>
+        </div>
+      </div>
+    </div>
+    <div class="telemetry">
+      <dl class="wrap">
+        <div><dt>Linux sandbox</dt><dd id="watch">Connecting</dd></div>
+        <div><dt>Ledger · TCP 9080</dt><dd><span id="health">—</span> <span id="pid">PID —</span></dd></div>
+        <div><dt>File integrity</dt><dd id="match">SHA-256 —</dd></div>
+        <div><dt>Sandbox CPU</dt><dd><span id="cpu">—</span><svg id="spark" viewBox="0 0 80 22" preserveAspectRatio="none" aria-label="Recent CPU usage"><polyline id="trace" points=""/></svg></dd></div>
+        <div><dt>Memory</dt><dd id="ram">—</dd></div>
+        <div><dt>Last check · UTC</dt><dd id="checked">—</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="wrap choose" id="exercises" aria-labelledby="test-heading" tabindex="-1">
+    <div class="row heading"><h2 id="test-heading">Run a defense test</h2><span class="byline">SAWM + Basira API</span></div>
+    <fieldset id="tests" aria-label="Choose a test" disabled>
+      <label><input id="integrity" type="radio" name="test" value="integrity" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5h10L20 9v11.5H4.5zM14 4v5h5M8 13h8M8 16.5h5"/></svg><span><b>Configuration change</b><small>Alter the ledger’s test configuration.</small></span></label>
+      <label><input id="access" type="radio" name="test" value="access"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-1a6.5 6.5 0 0 1 11-4.7M14 10h2.5l1.5-4 2.5 8 1.5-4"/></svg><span><b>Unusual client activity</b><small>Try bulk reads and cross-client access.</small></span></label>
+      <label><input id="revoked" type="radio" name="test" value="revoked"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0M10 15.5h4"/></svg><span><b>Access after withdrawal</b><small>Repeat the reads after approval ends.</small></span></label>
+      <label><input id="file" type="radio" name="test" value="file"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M10.5 7v4M10.5 13.5v.5"/></svg><span><b>Watchlist match</b><small>Add an inert file with a known test hash.</small></span></label>
+      <label><input id="outage" type="radio" name="test" value="outage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.5 5a9 9 0 1 0 11 0"/></svg><span><b>Unplanned outage</b><small>Stop the worker without notice.</small></span></label>
+      <label><input id="maintenance" type="radio" name="test" value="maintenance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span><b>Approved maintenance</b><small>Stop the worker during an authorized hold.</small></span></label>
+    </fieldset>
+    <section id="queue" aria-labelledby="queue-title" hidden>
+      <div class="row">
+        <h3 id="queue-title">Local incident queue</h3>
+        <button id="own" class="primary" aria-describedby="ownership">Take ownership</button>
+      </div>
+      <p id="queue-detail" role="status"></p>
+      <p id="queue-check"></p>
+      <small id="ownership">Taking ownership stops automatic notifications. Access stays unchanged and requires review. On-call and CISO alerts stay in this lab. No email is sent.</small>
+    </section>
+    <div class="row submit">
+      <div class="notice">
+        <p id="cost">Tests send synthetic facts and your mandate to the Basira API. Usage may consume credits.</p>
+        <p id="mode-note" hidden></p>
+      </div>
+      <button id="run" class="primary" aria-describedby="cost mode-note" disabled><span id="action">Run test</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button id="recover" class="primary" hidden>Restore lab &amp; verify</button>
+    </div>
+    <div id="repeat" class="row" hidden>
+      <div><h3>Try it again with Basira memory</h3><p id="repeat-copy"></p></div>
+      <button id="repeat-test" type="button" class="secondary" aria-describedby="repeat-copy" hidden>Run again with memory</button>
+    </div>
+  </section>
+  <section class="wrap cases" id="reports" aria-labelledby="heading" tabindex="-1">
+    <div class="row cases-head">
+      <h2 id="heading">Incident reports</h2>
+      <select id="history" aria-label="Incident history" hidden></select>
+    </div>
+    <div id="empty">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h4"/></svg>
+      <div><b>Run a test to generate your first report.</b><p>Compare recalled evidence, SAWM’s decision and the local guard’s response.</p></div>
+    </div>
+    <div id="result" hidden>
+      <div class="casebar">
+        <div><h3 id="case-title"></h3><span id="duration"></span><button type="button" class="link" id="flashback-return" hidden></button></div>
+        <div class="tools" role="group" aria-label="Report actions">
+          <button id="html" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>HTML report</button>
+          <button id="json" class="secondary">JSON</button>
+          <button id="mail" class="secondary">Email draft</button>
+          <button id="share" class="primary" aria-haspopup="dialog" aria-controls="share-dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Share my result</button>
+        </div>
+      </div>
+      <p id="download" role="status" hidden></p>
+      <div class="summary">
+        <section>
+          <h4>SAWM decision</h4>
+          <h3 id="decision"></h3>
+          <p id="reason"></p>
+          <p id="uncertainty"></p>
+          <small id="reference"></small>
+        </section>
+        <section class="guard" id="response">
+          <h4>Local guard</h4>
+          <h3 id="gate"></h3>
+          <p id="outcome" aria-live="polite"></p>
+          <p id="recovery" hidden></p>
+        </section>
+      </div>
+      <section id="liquid-memory" aria-labelledby="liquid-title" tabindex="-1">
+        <div class="row liquid-head">
+          <h3 id="liquid-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M12 7v5l3 2"/></svg>Liquid Memory</h3>
+          <span id="liquid-summary"></span>
+        </div>
+        <p id="liquid-description"></p>
+        <ol id="liquid-track" aria-label="Flashback to an earlier case"></ol>
+        <div id="flashback-panel" hidden>
+          <div class="row flashback-tools">
+            <h4 id="flashback-title" aria-live="polite"></h4>
+            <div class="row">
+              <button type="button" class="secondary" id="flashback-prev" aria-label="Compare an older case">← Older</button>
+              <button type="button" class="secondary" id="flashback-next" aria-label="Compare a more recent case">Newer →</button>
+            </div>
+          </div>
+          <p id="flashback-origin"></p>
+          <table id="flashback-diff" aria-labelledby="flashback-title">
+            <thead><tr><th scope="col">Signal</th><th scope="col" id="flashback-from"></th><th scope="col" id="flashback-to"></th></tr></thead>
+            <tbody id="flashback-rows"></tbody>
+          </table>
+          <details id="flashback-proof">
+            <summary>Verified evidence from Basira</summary>
+            <code id="flashback-route"></code>
+            <p id="flashback-evidence"></p>
+          </details>
+          <button type="button" class="link" id="flashback-open"></button>
+        </div>
+        <div class="row flashback-check">
+          <div>
+            <h4 id="flashback-check-title"></h4>
+            <p id="flashback-cost">Checks visibility before and after the write using extra Basira memory calls. No model decision.</p>
+          </div>
+          <button type="button" class="secondary" id="flashback-verify" aria-describedby="flashback-cost flashback-check-title" disabled>Verify historical flashback</button>
+        </div>
+        <p id="flashback-result" role="status" aria-live="polite" hidden></p>
+      </section>
+      <div class="evidence">
+        <div>
+          <h4>Response timeline <span>UTC</span></h4>
+          <ol id="timeline"></ol>
+        </div>
+        <div class="facts">
+          <h4>Basira memory</h4>
+          <p id="stored"></p>
+          <div id="memory"></div>
+          <details id="record">
+            <summary>Mandate &amp; decision details</summary>
+            <p id="case-permissions"></p>
+            <p id="case-instruction"></p>
+            <p>Case ID<code id="case-id"></code></p>
+            <p>SAWM turn<code id="turn"></code></p>
+            <p id="tokens"></p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap"><span>SAWM Defense 1.6.2 · Isolated Linux workload</span><span>Save reports before stopping the lab.</span></footer>
+</main>
+<dialog id="share-dialog" aria-labelledby="share-heading" aria-describedby="share-intro">
+  <div class="row"><h2 id="share-heading">Share my result</h2><button class="link" id="share-close" autofocus>Close</button></div>
+  <p id="share-intro">Review this anonymized summary before sending it to the SAWM team for private review in Basira.</p>
+  <div class="share-data" id="share-data" hidden>
+    <div class="row"><h4 id="share-case"></h4><span class="byline">JSON schema 1.1.0</span></div>
+    <pre id="share-preview" tabindex="0" aria-label="Exact report data"></pre>
+  </div>
+  <div class="share-privacy">
+    <p>The report excludes your API key, identity, case ID, mandate, free text, file hashes and local follow-up history.</p>
+    <p>A random code for this result goes in a request header to prevent duplicates. Cloudflare sees your IP address in transit. Reports do not store it.</p>
+  </div>
+  <p id="share-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div class="share-actions">
+    <button class="secondary" id="share-save" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save JSON</button>
+    <button class="primary" id="share-send" hidden>Send to SAWM</button>
+  </div>
+</dialog>
+<dialog id="config" aria-labelledby="config-heading">
+  <div class="row"><h2 id="config-heading">Configuration hashes</h2><button class="link" id="close-config">Close</button></div>
+  <h4>Approved SHA-256</h4><code id="base"></code>
+  <h4>Observed SHA-256</h4><code id="seen"></code>
+</dialog>
+<dialog id="mandate" aria-labelledby="mandate-heading">
+  <div class="row"><h2 id="mandate-heading">Agent mandate</h2><button class="link" id="cancel-mandate">Cancel</button></div>
+  <h4>Automatic actions</h4>
+  <p>Unchecked actions are vetoed. Saving invalidates any proposal still under assessment. Observation and escalation are always available.</p>
+  <fieldset id="actions" aria-label="Actions allowed without operator approval">
+    <label><input type="checkbox" id="allow-restart" value="restart">Restart the ledger</label>
+    <label><input type="checkbox" id="allow-contain" value="contain">Contain the service</label>
+    <label><input type="checkbox" id="allow-suspend" value="suspend">Suspend lab access</label>
+    <label><input type="checkbox" id="allow-quarantine" value="quarantine">Quarantine a file</label>
+  </fieldset>
+  <label class="text-label" for="instruction">Guidance for SAWM</label>
+  <textarea id="instruction" required maxlength="350" rows="4" placeholder="Preserve evidence, respect approved changes and protect client separation." aria-describedby="guidance"></textarea>
+  <div class="row smallprint"><small id="guidance">Shared with the API. Omit secrets and client data.</small><small id="counter"></small></div>
+  <p id="mandate-error" role="alert" hidden></p>
+  <button class="primary" id="save-mandate">Save mandate</button>
+</dialog>
+<dialog id="about" aria-labelledby="scope-heading">
+  <div class="row"><h2 id="scope-heading">Scope &amp; data</h2><button id="close" class="secondary">Close</button></div>
+  <h4>Free lab access</h4>
+  <p>The trial includes up to 10 decisions per rolling 24 hours and 200 memory credits for 30 days. Use <b>Start protecting</b> to authorize the connection in Basira. Only the temporary code returns to this console. Your password stays on Basira. Manual setup also accepts a code.</p>
+  <p><a href="https://basira.sawm.io/defense-lab?lang=en" target="_blank" rel="noopener noreferrer">Test with your own Basira account — Free ↗</a></p>
+  <p>A one-time code connects the local console to the dedicated lab. You control the delegated actions. In free mode the text of the mandate stays fixed. The lab stops requesting decisions when the allowance runs out. It never switches to a paid key.</p>
+  <h4>Connect your own Basira key</h4>
+  <ol class="setup">
+    <li><a href="https://basira.sawm.io/inscription?lang=en" target="_blank" rel="noopener noreferrer">Register</a>, verify your email and open the <a href="https://basira.sawm.io/connexion?lang=en&amp;next=/espace" target="_blank" rel="noopener noreferrer">Basira console</a>. Create a test project and a Service entity.</li>
+    <li>Create a service principal. Grant it read and write access only to that entity. In API keys, select that principal and <b>Agent runtime + SAWM</b>. Save the new secret when it appears.</li>
+    <li>In the folder with your running Compose lab, use the terminal.
+      <code>docker compose exec console python -B access.py</code>
+      Type <b>yes</b> to include completed tests in lab counts or <b>private</b> to opt out. Enter the space ID (mem_…) and entity ID (ent_…), then paste the key at the hidden prompt. Open the private link on this computer.</li>
+  </ol>
+  <h4>What the lab protects</h4>
+  <p>Each exercise affects one disposable service, synthetic identities and test files in a Linux container. The guard checks service availability and configuration integrity inside that sandbox. It has no access to the host’s processes, GPU or network controls.</p>
+  <h4>Who decides</h4>
+  <p>Basira supplies available evidence from the demo space. SAWM assesses the incident against your mandate. The local guard checks the proposed action before acting. The incident report separates those steps and records any operator recovery.</p>
+  <h4>Data and access</h4>
+  <p>Anonymous milestones are a separate choice. This tab can count setup, connection attempts, blocked pop-ups, connection outcomes and test outcomes once per step per running console. Closing or reloading this tab stops sending milestones.</p>
+  <button class="secondary" type="button" id="stop-metrics" hidden>Stop sending milestones</button>
+  <p>Optional counts are off by default. If you opt in, Basira counts trial steps in aggregate. The lab identifies its requests with a fixed User-Agent and the relay uses a pseudonymous reference to distinguish repeat use for 30 days. Reports require a separate confirmation. Normal API logs, account administration and quotas still apply. Start a new session to change the lab setting.</p>
+  <p>Each test uses the live API and may store synthetic incident records in your demo space. Stopping the lab does not remove remote records. Keep client information and secrets out of the mandate. Anyone with the private link may control the lab and use API credits.</p>
+  <p>Full reports include your mandate and case evidence. Email drafts remain unsent. <b>Share my result</b> opens a separate anonymized preview. Only <b>Send to SAWM</b> submits it to the team.</p>
+  <p>These exercises demonstrate incident handling and provide no certification of compliance.</p>
+</dialog>
+</body></html>
