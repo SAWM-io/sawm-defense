@@ -1,0 +1,25 @@
+name: Verify Docker lab source and stopped image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demo/**', '.github/workflows/lab-inspection.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare release files and Docker image without running the image
+        working-directory: demo/inspection
+        run: |
+          python3 -IB verify.py
+          docker pull "$(cat image.txt)"
+          python3 -IB verify.py --image
+      - name: Check the published client offline with simulated account and API
+        working-directory: demo/source
+        run: python3 -B -m unittest discover -s ../checks

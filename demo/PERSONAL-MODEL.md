@@ -1,6 +1,6 @@
 # Connect a personal language model to Basira memory
 
-The 1.6.1 Docker lab can send the decision request directly from the console to a provider you choose. Basira still stores results and verifies the evidence recalled for the next incident. The local guard checks every proposed action against your mandate and the current service state.
+The 1.6.2 Docker lab can send the decision request directly from the console to a provider you choose. Basira still stores results and verifies the evidence recalled for the next incident. The local guard checks every proposed action against your mandate and the current service state.
 
 **Your provider may charge for each request, including requests made with a free Security Researcher session.** Check its pricing, data policy and budget controls before enabling this option. You can try the usual SAWM model by following the [standard lab instructions](README.md) with the base Compose file alone.
 
