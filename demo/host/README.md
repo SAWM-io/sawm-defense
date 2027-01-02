@@ -1,4 +1,4 @@
-# SAWM Defense 1.6.0 · Linux host monitoring
+# SAWM Defense 1.6.1 · Linux host monitoring
 
 Use this profile on a Linux server you administer. The collector reads the host directly under your normal account. The Docker reviewer receives eight categories. It can ask for human review or continue observing. An alert does not grant permission to kill a process, change the firewall or alter the kernel. For delegated recovery of a named service, see the [separate service guard](../server/README.md).
 

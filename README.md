@@ -18,7 +18,7 @@ Une application de défense pour **macOS, Linux et Windows**, le même service e
 
 ## Démo Docker Linux
 
-[**Basira Defense Agent 1.6.0 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Démarrage en une commande](demo/quick.yaml) · [Compose manuel](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
+[**Basira Defense Agent 1.6.1 sur Docker Hub**](https://hub.docker.com/r/hajjar/basira-defense-agent) · [Démarrage en une commande](demo/quick.yaml) · [Compose manuel](demo/compose.yaml) · [English](demo/README.md#english) · [Русский](demo/README.md#русский) · [简体中文](demo/README.md#简体中文)
 
 Testez la défense d’un service Linux isolé avec des données fictives. SAWM choisit une réponse à partir de vos consignes, des mesures actuelles et des résultats antérieurs vérifiés dans la mémoire Basira de la session. Un contrôleur local vérifie vos autorisations avant d’agir, puis mesure le résultat.
 
@@ -31,7 +31,7 @@ Testez la défense d’un service Linux isolé avec des données fictives. SAWM 
 Utilisez un ordinateur de confiance avec Git, Docker Compose récent, des conteneurs Linux, Internet et le port 8788 libre. Cette commande démarre la console et le contrôleur d’un service Linux isolé. Le téléchargement seul ne crée aucun compte. Le bouton **Run** de Docker Desktop lance uniquement la console.
 
 ```sh
-docker compose -f 'https://github.com/SAWM-io/sawm-defense.git#22902b996794cd66b8cdab0e7d182e608584a74e:demo/quick.yaml' up
+docker compose -f 'https://github.com/SAWM-io/sawm-defense.git#23c294c118187b16f65e50080ca07400ab6478f7:demo/quick.yaml' up
 ```
 
 1. Gardez le terminal ouvert. Ouvrez sur ce poste le lien privé qui s’affiche et cliquez sur **Start protecting**. Laissez l’onglet du tableau de bord ouvert.
@@ -41,7 +41,11 @@ docker compose -f 'https://github.com/SAWM-io/sawm-defense.git#22902b996794cd66b
 
 **Confidentialité.** Les compteurs facultatifs sont désactivés par défaut. Le tableau de bord propose de compter sur 30 jours les connexions, décisions, sauvegardes et essais répétés. Sur le site Basira, un choix distinct concerne les visites, les créations de compte et les demandes de code. Les totaux par étape ne contiennent aucun identifiant. Le calcul des répétitions utilise une référence pseudonyme. Les quotas, les journaux techniques et le stockage nécessaire restent actifs. L’envoi d’un rapport demande un clic distinct sur **Send to SAWM**.
 
-**En cas de difficulté**, vérifiez si quelqu’un a déjà utilisé l’essai sur votre réseau. L’activation exige encore un crédit mémoire et au moins 2 h 05 de validité. Si le navigateur bloque la connexion automatique, fermez l’onglet Basira. Si le champ du code est masqué, sélectionnez **Connect with a temporary code** dans le tableau de bord. Autorisez l’accès sur [Basira](https://basira.sawm.io/defense-lab?lang=fr), puis collez le code à usage unique dans **Temporary lab code** sous cinq minutes et cliquez sur **Connect**. Un nouveau code remplace la session précédente. Gardez le lien, le code et vos identifiants privés.
+**Réseau déjà utilisé ?** Basira accorde un essai invité par adresse IP publique, tous parcours invités confondus. Si vous avez déjà un essai, connectez-vous avec votre numéro d’agent ou votre e-mail et autorisez le labo. Si vous partagez ce réseau et que vous n’avez pas de compte, la [démo web](https://defense.sawm.io/?lang=fr) reste accessible sans inscription. L’activation du labo nécessite au moins un crédit mémoire et 2 h 05 de validité.
+
+**Vous avez un code ?** Laissez Basira ouvert. Dans le tableau de bord, sélectionnez **Se connecter avec un code temporaire**. Collez le code à usage unique dans **Temporary lab code** dans les cinq minutes et cliquez sur **Connect**. Un nouveau code remplace la session précédente. Gardez le lien, le code et vos identifiants privés.
+
+**Lien perdu ?** Laissez tourner le labo et exécutez `docker compose -p sawm-defense-quick exec -T console python -B access.py --link` dans un second terminal. Si vous avez seulement cliqué sur **Run** dans Docker Desktop, arrêtez ce conteneur puis utilisez la commande Compose ci-dessus.
 
 ### Tester une panne puis la rejouer avec la mémoire Basira
 
@@ -69,7 +73,7 @@ Dans le laboratoire, lancez trois fois **Unplanned outage** dans la même sessio
 Si votre version de Compose ne lit pas les liens Git ou si vous souhaitez utiliser votre clé de service, arrêtez la démo précédente. Exécutez ces commandes dans un dossier vide avec curl installé. Pour le mode interactif, remplacez la **dernière commande** avant de commencer.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/22902b996794cd66b8cdab0e7d182e608584a74e/demo/compose.yaml -o compose.yaml &&
+curl -fsSL https://raw.githubusercontent.com/SAWM-io/sawm-defense/23c294c118187b16f65e50080ca07400ab6478f7/demo/compose.yaml -o compose.yaml &&
 docker compose up --wait &&
 docker compose exec -T console python -B access.py --quick
 ```
@@ -105,7 +109,7 @@ Le rapport local complet conserve l’historique des contrôles. Le résumé **S
 
 Dans **Reports**, sélectionnez l’essai puis **Share my result**. Relisez le JSON exact. **Save JSON** l’enregistre sur votre ordinateur. Seul **Send to SAWM** transmet ce résumé. Gardez le reçu. En cas de doute, réessayez depuis le même aperçu.
 
-Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.6.0.
+Le champ `version` reste à `1.1.0` car il désigne le format du résumé JSON. L’image Docker est en version 1.6.1.
 
 Les dix champs indiquent la version du format, le scénario, la décision, le contrôle des autorisations, l’utilisation de la mémoire, l’enregistrement de l’incident, la disponibilité du service, le statut HTTP, la taille de la réponse et la restauration. Le résumé exclut vos clés, identifiants, consignes, textes libres, journaux, empreintes de fichiers et données clients. Gardez les rapports complets, le code et le lien privé pour vous.
 

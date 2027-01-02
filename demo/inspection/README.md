@@ -1,4 +1,4 @@
-# Review the 1.6.0 image before starting a service
+# Review the 1.6.1 image before starting a service
 
 The [pinned image reference](image.txt) identifies a Linux image index for amd64 and arm64. The lab [Compose file](../compose.yaml) and the [optional user service profile](../server/compose.server.yaml) use that same digest. The image contains the connector and local controller. SAWM inference and Basira storage run behind the API. No project key is supplied in the image.
 
@@ -21,7 +21,7 @@ cp app.sha256 "$audit/"
 printf 'Inspect files in %s\n' "$audit"
 ```
 
-On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpected files as well. A match establishes agreement with this list. It does not certify the image or rule out defects. Check the [Dockerfile](Dockerfile), the pinned base and the platform inventories generated with Syft 1.51.0 in CycloneDX JSON. The local build name in the inventory was `basira-defense-reviewed:1.6.0`.
+On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpected files as well. A match establishes agreement with this list. It does not certify the image or rule out defects. Check the [Dockerfile](Dockerfile), the pinned base and the platform inventories generated with Syft 1.51.0 in CycloneDX JSON. The local build name in the inventory was `basira-defense-reviewed:1.6.1`.
 
 - [Linux amd64 inventory](bom-amd64.json)
 - [Linux arm64 inventory](bom-arm64.json)
@@ -48,7 +48,7 @@ The quick setup generates a random local link after the guard is ready. Opening 
 
 ## Checks you can repeat
 
-Start the [lab](../README.md#english) and inspect the local link printed in your terminal. Never paste that link into a report. A simple Run from Docker Desktop omits the guard. The quick profile disables console log storage. Keep the link private. If lost, open a second terminal and run `docker compose -p sawm-defense-quick -f 'https://github.com/SAWM-io/sawm-defense.git#22902b996794cd66b8cdab0e7d182e608584a74e:demo/quick.yaml' exec -T console python -B access.py --link`. For manual setup, run `docker compose exec -T console python -B access.py --link` in the Compose folder. Review the [veto exercise](../BLUE-TEAM.md) and compare the agent’s proposal, the guard’s decision and the measured outcome separately.
+Start the [lab](../README.md#english) and inspect the local link printed in your terminal. Never paste that link into a report. A simple Run from Docker Desktop omits the guard. The quick profile disables console log storage. Keep the link private. If lost, open a second terminal and run `docker compose -p sawm-defense-quick -f 'https://github.com/SAWM-io/sawm-defense.git#23c294c118187b16f65e50080ca07400ab6478f7:demo/quick.yaml' exec -T console python -B access.py --link`. For manual setup, run `docker compose exec -T console python -B access.py --link` in the Compose folder. Review the [veto exercise](../BLUE-TEAM.md) and compare the agent’s proposal, the guard’s decision and the measured outcome separately.
 
 
 ## Review the host collector separately
