@@ -1,0 +1,51 @@
+name: sawm-defense-quick
+
+x-restricted: &restricted
+  image: hajjar/basira-defense-agent@sha256:e671f438c59372a8365f0cdcd3de52fde89f18285f9bb9b1e645ab804d9877ac
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 48
+  mem_limit: 160m
+  cpus: 0.75
+  init: true
+  stop_grace_period: 3s
+
+services:
+  guard:
+    <<: *restricted
+    command: ["python", "-Bu", "guard.py"]
+    network_mode: none
+    volumes:
+      - channel:/run/lab
+    healthcheck:
+      test: ["CMD", "python", "-B", "wire.py"]
+      interval: 10s
+      start_interval: 2s
+      start_period: 30s
+      timeout: 6s
+      retries: 3
+  console:
+    <<: *restricted
+    command: ["python", "-Bu", "app.py", "--start"]
+    logging: {driver: none}
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - channel:/run/lab:ro
+    depends_on:
+      guard:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import http.client as h; c=h.HTTPConnection('127.0.0.1',8788,timeout=2); c.request('GET','/health'); assert c.getresponse().status==200"]
+      interval: 15s
+      start_interval: 2s
+      start_period: 20s
+      timeout: 6s
+      retries: 3
+
+volumes:
+  channel:
