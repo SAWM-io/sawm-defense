@@ -1,4 +1,4 @@
-# Review the 1.5.0 image before starting a service
+# Review the 1.6.0 image before starting a service
 
 The [pinned image reference](image.txt) identifies a Linux image index for amd64 and arm64. The lab [Compose file](../compose.yaml) and the [optional user service profile](../server/compose.server.yaml) use that same digest. The image contains the connector and local controller. SAWM inference and Basira storage run behind the API. No project key is supplied in the image.
 
@@ -21,7 +21,7 @@ cp app.sha256 "$audit/"
 printf 'Inspect files in %s\n' "$audit"
 ```
 
-On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpected files as well. A match establishes agreement with this list. It does not certify the image or rule out defects. Check the [Dockerfile](Dockerfile), the pinned base and the platform inventories generated with Syft 1.51.0 in CycloneDX JSON. The local build name in the inventory was `basira-defense-reviewed:1.5.0`.
+On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpected files as well. A match establishes agreement with this list. It does not certify the image or rule out defects. Check the [Dockerfile](Dockerfile), the pinned base and the platform inventories generated with Syft 1.51.0 in CycloneDX JSON. The local build name in the inventory was `basira-defense-reviewed:1.6.0`.
 
 - [Linux amd64 inventory](bom-amd64.json)
 - [Linux arm64 inventory](bom-arm64.json)
@@ -37,14 +37,18 @@ On Linux you can use `sha256sum -c app.sha256`. Review the directory for unexpec
 | Optional server profile | Separate Compose command. Monitors one explicitly named systemd user unit and one approved file. The host helper receives no shell instructions. The guard checks local permission again before a start. [Limits and deployment](../server/README.md). |
 | Inference | SAWM receives structured evidence, the human mandate and the verified history. An explicitly configured [personal provider](../PERSONAL-MODEL.md) receives its own key and model input instead. The provider may bill you directly. |
 | Memory | The Free relay at basira.sawm.io processes code exchange, structured evidence and results. A service key uses basira-api.sawm.io. The application stores incident summaries in the selected Basira space. Removing a lab does not remove its remote records. |
-| Optional measurement | Quick setup is private. The interactive yes option identifies exchange, decisions and saves. The web checkbox independently counts visits and enrollment outcomes. Aggregate checkpoints store the hour, checkpoint name and total for 30 days. Repeat-use measurement uses pseudonymous account or service identifiers. Quota enforcement and normal API logs remain active. |
+| Optional measurement | The [one-command lab](../quick.yaml) defaults to private mode. The optional dashboard checkbox or interactive yes setting includes exchange, decisions and saves. The web checkbox independently counts visits and enrollment outcomes. Aggregate checkpoints store the hour, checkpoint name and total for 30 days. Repeat-use measurement uses pseudonymous account or service identifiers. Quota enforcement and normal API logs remain active. |
 | Sharing | The ten-field preview stays local until you click Send to SAWM. The server monitor never submits reports automatically. |
 
 None of these Compose profiles requests the Docker control socket, privileged mode or the host PID or network namespace. The lab and server profiles have different scopes. Start with a synthetic case, then use a service you control in a staging environment.
 
+## Account handoff
+
+The quick setup generates a random local link after the guard is ready. Opening it does not register anyone. Select **Start protecting** and review the trial and access on Basira. A new user must confirm that they saved the credentials. The local tab and the Basira tab check the sender window, exact origins and a fresh random state. Only the single-use grant returns to the local console. The console exchanges it for a temporary lab session. The password stays on Basira. The manual code path remains available if a browser blocks the handoff.
+
 ## Checks you can repeat
 
-Start the [lab](../README.md#english) and inspect the local link printed in your terminal. Never paste that link into a report. A simple Run from Docker Desktop omits the guard. If the private link is lost, run `docker compose exec -T console python -B access.py --link` in the Compose folder. Review the [veto exercise](../BLUE-TEAM.md) and compare the agent’s proposal, the guard’s decision and the measured outcome separately.
+Start the [lab](../README.md#english) and inspect the local link printed in your terminal. Never paste that link into a report. A simple Run from Docker Desktop omits the guard. The quick profile disables console log storage. Keep the link private. If lost, open a second terminal and run `docker compose -p sawm-defense-quick -f 'https://github.com/SAWM-io/sawm-defense.git#22902b996794cd66b8cdab0e7d182e608584a74e:demo/quick.yaml' exec -T console python -B access.py --link`. For manual setup, run `docker compose exec -T console python -B access.py --link` in the Compose folder. Review the [veto exercise](../BLUE-TEAM.md) and compare the agent’s proposal, the guard’s decision and the measured outcome separately.
 
 
 ## Review the host collector separately

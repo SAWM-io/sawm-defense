@@ -1,4 +1,4 @@
-# SAWM Defense 1.5.0 · Monitor one Linux user service
+# SAWM Defense 1.6.0 · Monitor one Linux user service
 
 For process, network, CPU, GPU and kernel visibility across a Linux host, use [the host monitor](../host/README.md). This separate profile monitors a service you own. Start with a staging unit and local monitoring. For the disposable lab, use the [Docker quick start](../README.md). For wider host telemetry and the Linux SOC client, see the [native CLI](../../docs/CLI.md).
 
